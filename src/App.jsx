@@ -1,8 +1,11 @@
 import { motion } from "motion/react";
-import { Reveal, BlurWords, Count, Bars, Magnetic, TiltCard, Spotlight, ScrollProgress, useHideOnScroll, Marquee } from "./components/motion.jsx";
-import { PERSON, PROJECTS, MORE, AWARD, ROLES, SKILLS, COURSES, COURSE_ORDER, CV, EMAIL, GITHUB } from "./data.js";
-
-const courseList = codes => codes.map(c => [c, COURSES[c]]);
+import { Reveal, BlurWords, Count, Bars, Magnetic, TiltCard, Spotlight, ScrollProgress, useHideOnScroll } from "./components/motion.jsx";
+import { ProjectVisual } from "./components/visuals.jsx";
+import {
+  PERSON, HERO_SNAPSHOT, PROJECTS, MORE, AWARD, ROLES,
+  SKILLS, LANGUAGES, COURSES, COURSEWORK_GROUPS,
+  CV, EMAIL, GITHUB, LINKEDIN,
+} from "./data.js";
 
 function Nav() {
   const hidden = useHideOnScroll();
@@ -12,7 +15,9 @@ function Nav() {
         <a href="/" className="brand">Tony Tsang</a>
         <nav aria-label="Main">
           <a className="hide-sm" href="/#projects">Projects</a>
+          <a className="hide-sm" href="/#awards">Awards</a>
           <a className="hide-sm" href="/#about">About</a>
+          <a className="hide-sm" href="/#skills">Skills</a>
           <a className="hide-sm" href="/#contact">Contact</a>
           <a className="nav-cv" href={CV}>CV</a>
         </nav>
@@ -26,7 +31,12 @@ function Footer() {
     <footer className="foot">
       <div className="wrap foot-in">
         <span>© 2026 {PERSON.legal} · Hong Kong</span>
-        <span><a href={GITHUB}>GitHub</a> · <a href={`mailto:${EMAIL}`}>Email</a> · <a href={CV}>CV</a></span>
+        <span className="foot-links">
+          <a href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+          {LINKEDIN && <> · <a href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a></>}
+          {" · "}<a href={`mailto:${EMAIL}`}>Email</a>
+          {" · "}<a href={CV}>CV</a>
+        </span>
       </div>
     </footer>
   );
@@ -50,86 +60,222 @@ function Tags({ items }) {
 }
 
 function Home() {
+  const featured = PROJECTS.find(p => p.tier === "featured");
+  const core = PROJECTS.filter(p => p.tier === "core");
+  const additional = PROJECTS.filter(p => p.tier === "additional");
+
   return (
     <>
       <section className="hero wrap">
-        <div className="badges">
-          <Reveal className="badge" y={10} blur={false}><i aria-hidden="true" />{PERSON.availability}</Reveal>
-          <Reveal className="badge win" y={10} blur={false} delay={0.08}><i aria-hidden="true" />{PERSON.win}</Reveal>
+        <div className="hero-grid">
+          <div className="hero-main">
+            <div className="badges">
+              <Reveal className="badge" y={10} blur={false}><i aria-hidden="true" />{PERSON.availability}</Reveal>
+              <Reveal className="badge win" y={10} blur={false} delay={0.08}><i aria-hidden="true" />{PERSON.win}</Reveal>
+            </div>
+            <BlurWords text={PERSON.name} as="h1" delay={0.08} />
+            <Reveal className="legal-tag" delay={0.2} y={8} blur={false}>{PERSON.legal} · Hong Kong</Reveal>
+            <Reveal className="deg" delay={0.28} y={10}>{PERSON.degree}</Reveal>
+            <Reveal as="p" className="lede" delay={0.38} y={10}>{PERSON.lede}</Reveal>
+            <Reveal className="acts" delay={0.48} y={10} blur={false}>
+              <Magnetic href={CV} className="btn-solid">Download CV <span aria-hidden="true">↓</span></Magnetic>
+              <a className="btn-ghost" href="#projects">Selected projects</a>
+              <a className="btn-ghost hide-xs" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+            </Reveal>
+          </div>
+
+          <Reveal className="hero-rail" delay={0.32} y={14}>
+            <div className="rail-head">
+              <span className="rail-dot" aria-hidden="true" />
+              <span>Measured highlights</span>
+            </div>
+            <ul className="rail-list">
+              {HERO_SNAPSHOT.map(item => (
+                <li key={item.val}>
+                  <span className="rail-val">{item.val}</span>
+                  <span className="rail-meta">
+                    <strong>{item.label}</strong>
+                    <small>{item.sub}</small>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </div>
-        <BlurWords text={PERSON.name} as="h1" delay={0.1} />
-        <Reveal className="deg" delay={0.35} y={12}>{PERSON.degree}</Reveal>
-        <Reveal as="p" className="lede" delay={0.5} y={12}>{PERSON.lede}</Reveal>
-        <Reveal className="acts" delay={0.65} y={12} blur={false}>
-          <Magnetic href={CV} className="btn-solid">Download CV <span aria-hidden="true">↓</span></Magnetic>
-          <a className="btn-ghost" href="#projects">Selected projects</a>
-        </Reveal>
       </section>
 
       <section id="projects" className="wrap sec">
-        <Reveal as="h2">Selected projects</Reveal>
-        <div className="cards">
-          {PROJECTS.map((p, i) => (
+        <div className="sec-head">
+          <Reveal as="h2">Selected projects</Reveal>
+          <Reveal as="p" className="sec-sub">Ordered by depth and measurable impact across AI systems, optimization, and organic growth.</Reveal>
+        </div>
+
+        {featured && (
+          <Reveal className="featured-wrap">
+            <TiltCard href={`/work/${featured.slug}/`} className="featured-card">
+              <div className="featured-copy">
+                <span className="m">{featured.meta}</span>
+                <span className="t">{featured.title}</span>
+                <span className="s">{featured.summary}</span>
+                <div className="featured-metrics">
+                  <div className="fm-item">
+                    <span className="n">
+                      <Count n={featured.stat.n} d={featured.stat.d} pre={featured.stat.pre} /><small>{featured.stat.u}</small>
+                    </span>
+                    <span className="l">{featured.stat.l}</span>
+                  </div>
+                  <div className="fm-item">
+                    <span className="n">200<small>+</small></span>
+                    <span className="l">participants · Hong Kong AI Summit track winner</span>
+                  </div>
+                </div>
+                <span className="foot-row">
+                  <Tags items={featured.tech} />
+                  <span className="go">Case study <span aria-hidden="true">→</span></span>
+                </span>
+              </div>
+              <div className="featured-media">
+                <div className="media-frame">
+                  <img
+                    src="/assets/img/micro-cover.png"
+                    alt="Budget-Based Microinsurance customer cover allocation interface"
+                    width="440"
+                    height="480"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+            </TiltCard>
+          </Reveal>
+        )}
+
+        <div className="cards core-cards">
+          {core.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
               <TiltCard href={`/work/${p.slug}/`}>
                 <span className="m">{p.meta}</span>
                 <span className="t">{p.title}</span>
                 <span className="s">{p.summary}</span>
-                {p.stat && <span className="n">{p.stat.text ? p.stat.text : <Count n={p.stat.n} d={p.stat.d || 0} pre={p.stat.pre || ""} />}<small>{p.stat.u}</small></span>}
-                {p.stat && <span className="l">{p.stat.l}</span>}
-                <span className="foot-row"><Tags items={p.tech} /><span className="go">Case study <span aria-hidden="true">→</span></span></span>
+                <ProjectVisual slug={p.slug} />
+                {p.stat && (
+                  <div className="stat-inline">
+                    <span className="n">
+                      {p.stat.text ? p.stat.text : <Count n={p.stat.n} d={p.stat.d || 0} pre={p.stat.pre || ""} />}
+                      <small>{p.stat.u}</small>
+                    </span>
+                    <span className="l">{p.stat.l}</span>
+                  </div>
+                )}
+                <span className="foot-row">
+                  <Tags items={p.tech} />
+                  <span className="go">Case study <span aria-hidden="true">→</span></span>
+                </span>
               </TiltCard>
             </Reveal>
           ))}
         </div>
+
+        <Reveal as="h3" className="sub-heading">Additional engineering &amp; safety research</Reveal>
+        <div className="cards add-cards">
+          {additional.map((p, i) => (
+            <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
+              <TiltCard href={`/work/${p.slug}/`} className="card-compact">
+                <span className="m">{p.meta}</span>
+                <span className="t">{p.title}</span>
+                <span className="s">{p.summary}</span>
+                {p.stat && (
+                  <div className="compact-metric">
+                    <strong>{p.stat.text}</strong>
+                    <span>{p.stat.l}</span>
+                  </div>
+                )}
+                <span className="foot-row">
+                  <Tags items={p.tech} />
+                  <span className="go">Case study <span aria-hidden="true">→</span></span>
+                </span>
+              </TiltCard>
+            </Reveal>
+          ))}
+        </div>
+
         <div className="more">
           {MORE.map((m, i) => (
             <Reveal key={m.t} delay={i * 0.08} className="more-card">
+              <span className="m">{m.kicker}</span>
               <h3>{m.t}</h3>
-              <p>{m.d}{m.href && <> <a href={m.href}>{m.link}</a></>}</p>
+              <p>{m.d}</p>
             </Reveal>
           ))}
         </div>
       </section>
 
       <section id="awards" className="wrap sec">
-        <Reveal as="h2">Awards</Reveal>
+        <Reveal as="h2">Awards &amp; recognition</Reveal>
         <Reveal className="award">
-          <span className="trophy" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" /><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" /></svg>
-          </span>
-          <div>
-            <span className="m">{AWARD.meta}</span>
-            <h3>{AWARD.title}</h3>
+          <div className="award-body">
+            <div className="award-top">
+              <span className="trophy" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4z" />
+                  <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+                </svg>
+              </span>
+              <div>
+                <span className="m">{AWARD.meta}</span>
+                <h3>{AWARD.title}</h3>
+              </div>
+            </div>
             <p className="ev">{AWARD.event}</p>
-            <p>{AWARD.role} <a href={AWARD.href}>Case study →</a></p>
+            <p className="org">{AWARD.organizers} · {AWARD.participants}+ participants</p>
+            <p className="award-desc">{AWARD.role}</p>
+            <div className="award-actions">
+              <a className="award-link" href={AWARD.href}>Read case study →</a>
+              <a className="award-link secondary" href={AWARD.certPdf} target="_blank" rel="noreferrer">View certificate (PDF) ↗</a>
+            </div>
           </div>
-          <div className="award-n"><span className="n"><Count n={AWARD.participants} />+</span><span className="l">participants</span></div>
+
+          <a className="cert-card" href={AWARD.certPdf} target="_blank" rel="noreferrer" aria-label="Open Hong Kong AI Summit 2026 Winner Certificate PDF">
+            <img
+              src={AWARD.certImg}
+              alt="HKUST MBA certificate recognizing Tsang Cheuk Nam as Winner of the Entrepreneurship: Reinventing Insurance Track at The Hong Kong AI Summit 2026"
+              width="420"
+              height="297"
+              loading="lazy"
+            />
+            <span className="cert-cap">HKUST MBA Certificate · Open PDF ↗</span>
+          </a>
         </Reveal>
       </section>
 
       <section id="about" className="wrap sec about">
         <div>
           <Reveal as="h2">About</Reveal>
-          <Reveal as="p">I'm in my final year of Industrial Engineering &amp; Engineering Management + AI at HKUST, and my courses finish in December 2026.</Reveal>
-          <Reveal as="p">Industrial engineering taught me to look at how work flows and where it breaks. On each project I decide what AI handles, what fixed rules handle and what only a person may decide, then I measure whether it worked.</Reveal>
+          <Reveal as="p">Final-year BEng student in Industrial Engineering &amp; Engineering Management with an Extended Major in AI at HKUST, finishing coursework in December 2026 and available to start immediately.</Reveal>
+          <Reveal as="p">Industrial engineering trains you to see where workflows break and where unit economics leak. Across every project, I separate what AI should infer, what deterministic rules must enforce, and where humans stay in control, then verify the system against measurable benchmarks.</Reveal>
         </div>
         <Reveal className="roles" delay={0.1}>
-          <h3>Roles I'm looking for</h3>
+          <h3>Target roles</h3>
           <ul>{ROLES.map(r => <li key={r}>{r}</li>)}</ul>
         </Reveal>
       </section>
 
-      <section id="coursework" className="sec">
-        <div className="wrap">
-          <Reveal as="h2">Coursework</Reveal>
-          <Reveal as="p" className="formal">{PERSON.formal}</Reveal>
+      <section id="coursework" className="wrap sec">
+        <Reveal as="h2">Education &amp; coursework</Reveal>
+        <Reveal as="p" className="formal">{PERSON.formal}</Reveal>
+        <div className="course-grid">
+          {COURSEWORK_GROUPS.map((grp, i) => (
+            <Reveal key={grp.group} className="course-col" delay={i * 0.06}>
+              <h3>{grp.group}</h3>
+              <ul>
+                {grp.items.map(item => <li key={item}>{item}</li>)}
+              </ul>
+            </Reveal>
+          ))}
         </div>
-        <Marquee items={courseList(COURSE_ORDER)} duration={70} />
       </section>
 
       <section id="skills" className="wrap sec">
-        <Reveal as="h2">Skills</Reveal>
+        <Reveal as="h2">Skills &amp; toolkit</Reveal>
         <div className="skills">
           {SKILLS.map(([g, list], i) => (
             <Reveal key={g} className="skill" delay={(i % 2) * 0.08}>
@@ -138,6 +284,10 @@ function Home() {
             </Reveal>
           ))}
         </div>
+        <Reveal className="lang-bar" delay={0.1}>
+          <h3>Languages</h3>
+          <span className="chips">{LANGUAGES.map(l => <i key={l}>{l}</i>)}</span>
+        </Reveal>
       </section>
 
       <section id="contact" className="wrap sec contact">
@@ -146,7 +296,8 @@ function Home() {
         <Reveal as="p" className="lede">{PERSON.availability} · Hong Kong</Reveal>
         <Reveal className="acts" blur={false}>
           <Magnetic href={CV} className="btn-solid">Download CV <span aria-hidden="true">↓</span></Magnetic>
-          <a className="btn-ghost" href={GITHUB}>GitHub</a>
+          <a className="btn-ghost" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
+          {LINKEDIN && <a className="btn-ghost" href={LINKEDIN} target="_blank" rel="noreferrer">LinkedIn</a>}
         </Reveal>
       </section>
     </>
@@ -162,18 +313,32 @@ function Case({ slug }) {
       <Reveal as="p" className="crumb" blur={false} y={6}><a href="/#projects">← All projects</a></Reveal>
       <Reveal as="p" className="kicker" y={8}>{p.meta}</Reveal>
       <BlurWords text={p.title} as="h1" delay={0.05} />
-      <Reveal as="p" className="lede" delay={0.3}>{p.summary}</Reveal>
-      <Reveal className="facts" delay={0.4} blur={false}>
-        {p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{Array.isArray(v) ? <a href={v[1]}>{v[0]}</a> : v}</dd></div>)}
-      </Reveal>
-      {p.stats.length > 0 && <div className={"stats n" + p.stats.length}>
-        {p.stats.map((s, j) => (
-          <Reveal key={j} className="stat" delay={j * 0.08}>
-            <span className="n">{s.text ? s.text : <Count n={s.n} d={s.d || 0} pre={s.pre || ""} />}<small>{s.u}</small></span>
-            <span className="l">{s.l}</span>
-          </Reveal>
+      <Reveal as="p" className="lede" delay={0.25}>{p.summary}</Reveal>
+      <Reveal className="facts" delay={0.35} blur={false}>
+        {p.facts.map(([k, v]) => (
+          <div key={k}>
+            <dt>{k}</dt>
+            <dd>
+              {Array.isArray(v)
+                ? <a href={v[1]} target={v[1].startsWith("http") || v[1].endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">{v[0]}</a>
+                : v}
+            </dd>
+          </div>
         ))}
-      </div>}
+      </Reveal>
+      {p.stats.length > 0 && (
+        <div className={"stats n" + p.stats.length}>
+          {p.stats.map((s, j) => (
+            <Reveal key={j} className="stat" delay={j * 0.08}>
+              <span className="n">
+                {s.text ? s.text : <Count n={s.n} d={s.d || 0} pre={s.pre || ""} />}
+                <small>{s.u}</small>
+              </span>
+              <span className="l">{s.l}</span>
+            </Reveal>
+          ))}
+        </div>
+      )}
 
       {p.sections.map(sec => (
         <section className="chapter" key={sec.h}>
@@ -184,7 +349,13 @@ function Case({ slug }) {
             <div className="shots">
               <Reveal as="figure" className="shot">
                 <img src="/assets/img/micro-cover.png" alt="Customer app: the monthly price split into personal covers, each explained in one plain sentence" width="440" height="480" loading="lazy" />
-                <figcaption>Customer app: the monthly price split into covers</figcaption>
+                <figcaption>Customer app: fixed monthly budget split into personalized covers</figcaption>
+              </Reveal>
+              <Reveal as="figure" className="shot">
+                <a href={AWARD.certPdf} target="_blank" rel="noreferrer">
+                  <img src={AWARD.certImg} alt="HKUST MBA Winner Certificate for The Hong Kong AI Summit 2026" width="440" height="311" loading="lazy" />
+                </a>
+                <figcaption>HKUST MBA Winner Certificate · Hong Kong AI Summit 2026</figcaption>
               </Reveal>
             </div>
           )}

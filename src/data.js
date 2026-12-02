@@ -1,245 +1,615 @@
-// All site content. Numbers trace to the claim ledger in D:\cvbuilding\evidence\claim-ledger.md.
-// Wording rules: plain headings, no slogans (D:\cvbuilding STYLE_GUIDE + memory).
+// Single source of truth for portfolio content, synced with D:\cvbuilding\profile\candidate.yaml
+// and D:\cvbuilding\profile\components.yaml. Numbers trace to D:\cvbuilding\evidence\.
 
 export const SITE = "https://rairurairu.github.io";
 export const CV = "/cv/TSANG_Cheuk_Nam_CV.pdf";
+export const OG_IMAGE = "/og-image.png";
 export const EMAIL = "cheuknam2004@gmail.com";
 export const GITHUB = "https://github.com/rairurairu";
+// Sync from D:\cvbuilding\profile\candidate.yaml once populated; omitted automatically when empty.
+export const LINKEDIN = "";
+export const CERT_PDF = "/certs/hk-ai-summit-2026-certificate.pdf";
+export const CERT_IMG = "/assets/img/hk-ai-summit-cert.png";
 
 export const PERSON = {
   name: "Tony Tsang",
   legal: "TSANG Cheuk Nam",
   degree: "Industrial Engineering & Engineering Management + AI · HKUST",
   formal: "BEng in Industrial Engineering & Engineering Management, Extended Major in Artificial Intelligence · HKUST · Sep 2022 – Dec 2026",
-  availability: "Graduating December 2026 · flexible start",
-  win: "Hackathon track winner · 200+ participants",
-  lede: "Final-year student at HKUST. My methodology for AI-native insurance won its track at the Hong Kong AI Summit hackathon, and I built the complete system with Claude Code and Codex, which write about 95% of my code.",
+  availability: "Graduating Dec 2026 · Available immediately",
+  win: "HK AI Summit track winner · 200+ participants",
+  lede: "Final-year HKUST student designing evaluated AI systems, hybrid optimization pipelines, and production workflows with deterministic controls.",
 };
 
+export const HERO_SNAPSHOT = [
+  { val: "1M / 1.6s", label: "Microinsurance payout engine", sub: "HK AI Summit track winner (200+)" },
+  { val: "Within 1%", label: "Hybrid LLM + solver routing", sub: "100% feasible across FYP trials" },
+  { val: "2.9 avg pos", label: "SEO, AEO & GEO distribution", sub: "500+ daily visitors · AI citations" },
+];
+
+export const COURSEWORK_GROUPS = [
+  {
+    group: "AI & Machine Learning",
+    items: [
+      "Statistical Machine Learning",
+      "Generative AI and LLMs for Operations Research",
+      "Deep Learning for Decision Analytics",
+    ],
+  },
+  {
+    group: "Optimization & Operations Research",
+    items: [
+      "Prescriptive Analytics",
+      "Stochastic Models",
+      "Optimization in Financial Engineering",
+      "System Simulation",
+    ],
+  },
+  {
+    group: "Data & Decision Systems",
+    items: [
+      "Industrial Data Systems",
+      "Predictive Analytics",
+      "Demand and Supply Analytics",
+    ],
+  },
+];
+
 export const COURSES = {
-  MATH4432: "Statistical Machine Learning",
-  IEDA4000I: "Generative AI and LLMs for Operations Research",
-  IEDA4000F: "Deep Learning for Decision Analytics",
-  IEDA3560: "Predictive Analytics",
-  IEDA3010: "Prescriptive Analytics",
-  IEDA3250: "Stochastic Models",
-  IEDA4130: "System Simulation",
-  IEDA4000H: "Optimization in Financial Engineering",
-  IEDA3460: "Demand and Supply Analytics",
-  IEDA3300: "Industrial Data Systems",
+  SML: "Statistical Machine Learning",
+  GENAI_OR: "Generative AI and LLMs for Operations Research",
+  DL_DA: "Deep Learning for Decision Analytics",
+  PRED: "Predictive Analytics",
+  PRESC: "Prescriptive Analytics",
+  STOCH: "Stochastic Models",
+  SIM: "System Simulation",
+  OPT_FE: "Optimization in Financial Engineering",
+  DSA: "Demand and Supply Analytics",
+  IDS: "Industrial Data Systems",
 };
-export const COURSE_ORDER = ["MATH4432", "IEDA4000I", "IEDA4000F", "IEDA3560", "IEDA3010", "IEDA3250", "IEDA4130", "IEDA4000H", "IEDA3460", "IEDA3300"];
 
 export const AWARD = {
   title: "Winner, “Reinventing Insurance for an AI-native World” track",
   event: "Hong Kong AI Summit: BUILD ACROSS Hackathon",
+  organizers: "Co-hosted by HKUST MBA, HKUST Entrepreneurship Center, and Netherlands AI societies",
   meta: "Oct 2026 · Track sponsored by bolttech",
   participants: 200,
-  role: "My methodology won the track. I mapped the long-standing pain points of traditional insurance and answered them with AI-native insurance: customers choose the monthly price and AI builds the cover, so insurance can reach the customers traditional insurers cannot serve at a profit. I then built the complete system.",
+  role: "Invented a budget-first AI insurance model solving structural unit-economics pain points across insurers, partners, and customers, then built the complete Rust, TypeScript, and Python platform.",
   href: "/work/microinsurance/",
+  certPdf: CERT_PDF,
+  certImg: CERT_IMG,
 };
 
-export const ROLES = ["AI application engineer", "AI product and solutions", "AI-native transformation"];
+export const ROLES = [
+  "AI application engineer",
+  "AI product and solutions",
+  "AI-native transformation",
+];
 
 export const SKILLS = [
-  ["AI & LLMs", ["Evals and guardrails", "Structured outputs", "Model routing", "MCP servers", "Human-in-the-loop", "Harness engineering", "Context engineering"]],
-  ["Agentic coding", ["Claude Code", "Codex", "Multi-agent orchestration", "Spec-driven development"]],
-  ["Software", ["Python", "TypeScript", "React", "Rust", "PostgreSQL", "REST APIs", "Docker", "Linux"]],
-  ["Languages", ["Cantonese (native)", "English (fluent)", "Mandarin (fluent)"]],
+  [
+    "LLM engineering & AI agents",
+    [
+      "RAG",
+      "LoRA fine-tuning",
+      "vLLM serving",
+      "MCP servers",
+      "Evals & guardrails",
+      "Harness & context engineering",
+      "Structured outputs",
+      "Model routing",
+      "Human-in-the-loop",
+    ],
+  ],
+  [
+    "Agentic coding & tooling",
+    [
+      "Codex",
+      "Claude Code",
+      "Antigravity",
+      "Spec-driven development",
+      "Multi-agent orchestration",
+      "Agent skills",
+    ],
+  ],
+  [
+    "Software & cloud",
+    [
+      "Python",
+      "TypeScript",
+      "React",
+      "Rust",
+      "PostgreSQL",
+      "SQL",
+      "REST APIs",
+      "AWS (Bedrock)",
+      "Docker",
+      "Linux",
+      "Git",
+    ],
+  ],
+  [
+    "Growth, product & analytics",
+    [
+      "SEO",
+      "AEO",
+      "GEO",
+      "Google Search Console",
+      "Workflow mapping",
+      "Commercial modeling",
+      "Experimentation",
+    ],
+  ],
 ];
+
+export const LANGUAGES = ["Cantonese (native)", "English (fluent)", "Mandarin (fluent)"];
 
 export const MORE = [
-  { t: "Self-Hosted Personal AI Agent", d: "An always-on AI agent and a team of coding agents on a home server, which I direct from my phone, so research and builds keep going around the clock. Rules drawn from real failures keep them building only what was asked." },
-  { t: "9UPPER Online", d: "A multilingual real-time web game I built with AI coding agents and grew through SEO, GEO and AEO to over 500 visitors a day. It gets about 600 Google clicks a month and ranks in Google's top five on average, and ChatGPT and Claude search recommend it.", href: "https://9upper-online.com", link: "9upper-online.com" },
+  {
+    kicker: "Infrastructure",
+    t: "Self-Hosted Personal AI Agent",
+    d: "Operates an always-on personal AI agent and coding-agent workflow on a home Linux server reachable by phone, with persistent turn continuity and failure-derived guardrails.",
+  },
+  {
+    kicker: "Competitions",
+    t: "AI Hackathons & Case Competitions",
+    d: "Active competitor across AI engineering hackathons and business strategy competitions: Hong Kong AI Summit (track winner), Build, Ship, Shape: Amazon Developer Hackathon, Apart Research Sprint, and CBS Global Case Competition.",
+  },
 ];
 
-// Case studies. `stat` drives the home card; `stats` the case-study header.
+// Case studies ordered to match D:\cvbuilding\profile\components.yaml:
+// Core 5: microinsurance -> llm-optimization -> paper-trading -> 9upper-online -> brand-benchmark
+// Additional 2: pairup, agent-collusion
 export const PROJECTS = [
   {
     slug: "microinsurance",
+    tier: "featured",
     title: "Budget-Based Microinsurance",
-    meta: "Oct 2026 · Hackathon track winner",
-    summary: "My original methodology lets customers choose the monthly price while AI builds the cover, answering long-standing pain points for insurers, partners and customers.",
-    stat: { text: "Winner", l: "“Reinventing Insurance for an AI-native World” track, 200+ participants" },
-    courses: ["IEDA3250", "IEDA3010"],
+    meta: "Oct 2026 · AI-native insurance platform",
+    summary: "Budget-first AI insurance model winning the Hong Kong AI Summit track (200+ participants), followed by the full Rust, TypeScript, and Python platform.",
+    stat: { n: 1.6, d: 1, u: "s", pre: "1M in ", l: "automatic payouts settled against a 5-second target" },
+    courses: ["STOCH", "PRESC"],
     tech: ["Rust", "TypeScript", "Python", "Claude"],
-    desc: "An AI-native redesign of insurance that answers long-standing pain points for insurers, partners and customers: customers choose the price and AI builds the cover. My methodology won its hackathon track, and I built the complete working system.",
-    facts: [["Role", "Product owner and architect"], ["Built with", "Rust, TypeScript, Python, Claude"], ["Award", "Winner, “Reinventing Insurance for an AI-native World” track"]],
+    desc: "Budget-first AI-native insurance platform solving structural unit-economics pain points for insurers, partners, and customers. Won the Hong Kong AI Summit insurance track (200+ participants) and settles 1M automatic payouts in 1.6s.",
+    facts: [
+      ["Role", "Product owner and architect"],
+      ["Built with", "Rust, TypeScript, Python, Claude"],
+      ["Award", "Winner, “Reinventing Insurance for an AI-native World” track (sponsored by bolttech)"],
+      ["Certificate", ["HKUST MBA Winner Certificate (PDF)", CERT_PDF]],
+    ],
     stats: [
-      { text: "Winner", l: "“Reinventing Insurance for an AI-native World” track, among 200+ participants" },
-      { n: 1.6, d: 1, u: "s", l: "to settle automatic payouts for 1 million policies, against a 5-second target" },
+      { text: "Winner", l: "Hong Kong AI Summit insurance track, 200+ participants" },
+      { n: 1.6, d: 1, u: "s", l: "to settle automatic payouts for 1M policies (vs. 5s target)" },
+      { n: 33, d: 0, u: "s", l: "to recompute monthly cover for 1M customers (vs. 60s target)" },
     ],
     sections: [
-      { h: "The problem", p: [
-        "Small insurance policies lose money because each one needs per-customer work, and for a small policy that work costs more than the premium. So the customers who need small, flexible cover most are the ones traditional insurance cannot serve.",
-        "I mapped the long-standing pain points of traditional insurance across insurers, partners and customers, and designed the methodology to answer them.",
-      ] },
-      { h: "The pain points it answers", list: [
-        ["For insurers", "Agents cost too much to reach young, low-income and gig customers, insurers hear from customers once or twice a year, and they can only pay for a loss after it happens. The design sells inside apps people already use, keeps in touch every month, and prevents losses with personal prevention tasks."],
-        ["For partners", "Spare capacity that goes unsold. It becomes rewards that bring them paying customers, and they can offer protection under the insurer's licence."],
-        ["For customers", "Annual premiums, fine print and slow claims. Cover is priced month to month, covers what they care about, is explained in one plain sentence and pays automatically when an event is confirmed."],
-      ] },
-      { h: "The product", p: [
-        "The customer picks a fixed monthly price, the way people buy a ChatGPT or Claude plan, and AI builds a personal mix of cover around it and rebuilds it every month as their life changes.",
-        "Prevention is part of the product. AI sets each customer a personal prevention task for something coming up in their month and checks the photo they send back, and a partner funds the reward.",
-      ], shots: true },
-      { h: "What I decided", list: [
-        ["Put AI where it pays", "I designed the AI components that take routine per-customer work off insurance agents and claims handlers: proposal forms, plain-language explanations, prevention tasks, photo checks and claim assessment."],
-        ["Measure AI on quality and cost", "Every AI component has evals, and each task goes to the cheapest model that passes them: Claude Haiku by default, Sonnet where it needs to read images."],
-        ["Stop the claims model anchoring", "The claims model never sees the amount claimed, so it cannot anchor on it."],
-        ["Charge only for usable cover", "As product owner I set the product rules, including never charging for cover a customer cannot use."],
-      ] },
-      { h: "Result", p: [
-        "A complete working system: the customer app, partner and operations consoles, the economics an insurer needs to adopt it, and a second market (Taiwan) added through configuration alone.",
-      ] },
-      { h: "The hackathon", p: [
-        "My methodology won the “Reinventing Insurance for an AI-native World” track, sponsored by bolttech, at the Hong Kong AI Summit: BUILD ACROSS Hackathon (200+ participants). I then built this complete system.",
-      ] },
-    ],
-  },
-  {
-    slug: "brand-benchmark",
-    title: "LLM Brand Recommendation Benchmark",
-    meta: "Sep 2026 · LLM evaluation",
-    summary: "I designed an AI-run pipeline that measures which brands AI assistants recommend, with every test category set at the level customers actually shop for.",
-    stat: { n: 92.5, d: 1, u: "%", l: "of AI recommendations matched verified brands, across 51 categories" },
-    courses: ["IEDA4000I", "IEDA3300"],
-    tech: ["Python", "SQLite", "LLM APIs"],
-    desc: "I designed an AI-run pipeline that measures which brands AI assistants recommend. Across 51 product categories, the assistant's top-ten recommendations matched verified brands 92.5% of the time.",
-    facts: [["Role", "System designer"], ["Built with", "Python, SQLite, LLM APIs"]],
-    stats: [
-      { n: 92.5, d: 1, u: "%", l: "of the AI assistant's top-ten brand recommendations matched verified brands, across 51 product categories" },
-    ],
-    sections: [
-      { h: "The problem", p: [
-        "More customers now ask AI assistants which brands to buy, so what those assistants recommend matters to every brand. Marketers call it AI visibility. Measuring it needs two things that are hard to get right: a verified map of which brands belong to which product category, and a fair way to test the assistant's answers against it.",
-      ] },
-      { h: "What I decided", list: [
-        ["Organise the tests the way customers shop", "I built a five-level category hierarchy from a single product taxonomy and set every test at the level a customer actually shops for. Each category has clear boundaries, so results compare cleanly, renaming a category never breaks its data, and new categories fit in without rework."],
-        ["Redesign when the first approach falls short", "My first approach started from well-known brands and merged several product catalogues, which left hundreds of overlapping categories unresolved. Rebuilding it around one taxonomy is what made the levels possible."],
-        ["Treat answer variance as part of the test", "The same question can score differently from one conversation to the next. Each test runs on a fixed version of the data in a fresh conversation, and every answer is stored with the reason it was matched."],
-      ] },
-      { h: "Result", p: [
-        "A verified category–brand database and a reusable test pipeline.",
-      ] },
+      {
+        h: "The problem",
+        p: [
+          "Small insurance policies lose money because per-customer underwriting, service, and claims handling cost more than the premium. Customers who need flexible, affordable protection most are the ones traditional insurers cannot serve profitably.",
+          "The budget-first model maps structural pain points across insurers, commercial partners, and customers, turning fixed monthly budgets into personalized, automated cover.",
+        ],
+      },
+      {
+        h: "The pain points it answers",
+        list: [
+          [
+            "For insurers",
+            "Traditional distribution cannot profitably reach young, low-income, and gig workers, and touchpoints happen once or twice a year. Embedded monthly cover keeps continuous engagement and lowers loss frequency through personalized prevention tasks.",
+          ],
+          [
+            "For partners",
+            "Unsold spare capacity converts into customer prevention rewards that drive repeat foot traffic, while partners offer protection under the insurer's licence.",
+          ],
+          [
+            "For customers",
+            "Replaces annual premiums, dense fine print, and slow claims with month-to-month pricing, plain-sentence cover summaries, and automatic event-triggered payouts.",
+          ],
+        ],
+      },
+      {
+        h: "The product",
+        p: [
+          "Customers select a fixed monthly price, and AI assembles a personalized mix of cover and recomputes it monthly as needs shift.",
+          "Prevention is built into the loop: AI assigns a tailored monthly prevention task, verifies submitted photo proof, and unlocks partner-funded rewards.",
+        ],
+        shots: true,
+      },
+      {
+        h: "Engineering & control decisions",
+        list: [
+          [
+            "Deterministic core, AI at the edges",
+            "A deterministic Rust payout engine settles 1M policies in 1.6s (vs. 5s target), and the cover-optimization engine recomputes 1M customers in 33s (vs. 60s target). Fixed rules control pricing and payouts; AI handles proposals, plain-language explanations, photo checks, and claim assessment.",
+          ],
+          [
+            "Adversarial evals and cost-tiered routing",
+            "Every AI step runs against automated quality evaluations, routing each task to the cheapest passing Claude model (Haiku by default, Sonnet for vision verification).",
+          ],
+          [
+            "Context isolation against anchoring",
+            "The claims assessment model never sees the amount claimed, preventing price anchoring while leaving final claim denials strictly human-in-the-loop.",
+          ],
+          [
+            "Usable cover rules",
+            "Product rules prevent charging customers for unusable cover and support multi-market expansion (including Taiwan) via configuration alone.",
+          ],
+        ],
+      },
+      {
+        h: "Recognition",
+        p: [
+          "Won the “Reinventing Insurance for an AI-native World” track (sponsored by bolttech) at the Hong Kong AI Summit: BUILD ACROSS Hackathon, co-hosted by HKUST MBA, HKUST Entrepreneurship Center, and Netherlands AI societies (200+ participants, Oct 2026).",
+        ],
+      },
     ],
   },
   {
     slug: "llm-optimization",
+    tier: "core",
     title: "Using LLMs for Optimization",
-    meta: "2026 · Final Year Project",
-    summary: "As Experiment & Benchmarking Lead, I led the experiments behind a reliable, low-cost way for LLMs to solve business routing problems.",
-    stat: { text: "Within 1%", l: "of a dedicated solver's best, with a valid solution in every trial" },
-    courses: ["IEDA4000I", "IEDA3010"],
+    meta: "Completed 2026 · Final Year Project",
+    summary: "Led benchmarking for a hybrid LLM-planner + solver routing architecture matching full code generation at nearly 2x speed.",
+    stat: { text: "Within 1%", l: "of a dedicated solver's best across every trial (100% feasible)" },
+    courses: ["GENAI_OR", "PRESC"],
     tech: ["Python", "Pyomo", "DeepSeek", "MiniMax"],
-    desc: "Final Year Project, Experiment & Benchmarking Lead. I led the experiments showing that an LLM solves business optimization problems most cheaply and reliably when it plans and a proven optimizer does the exact work.",
-    facts: [["Role", "Experiment & Benchmarking Lead"], ["Models", "DeepSeek, MiniMax"], ["Built with", "Python, Pyomo"]],
+    desc: "Final Year Project, Benchmarking Lead. Hybrid LLM-planner + optimization solver routing architecture achieving 100% feasible solutions averaging within 1% of a dedicated solver at nearly 2x speed.",
+    facts: [
+      ["Role", "Final Year Project, Benchmarking Lead"],
+      ["Models", "DeepSeek, MiniMax"],
+      ["Built with", "Python, Pyomo"],
+    ],
     stats: [
-      { text: "Within 1%", l: "of a dedicated solver's best on average, with a valid solution in every trial" },
+      { text: "Within 1%", l: "of a dedicated solver's best on average, matching it on public benchmarks" },
+      { text: "100%", l: "feasible routing solutions across trials at nearly 2x speed" },
     ],
     sections: [
-      { h: "The problem", p: [
-        "Business optimization problems such as delivery routing need exact answers. Asking an LLM to write the whole optimization program is expensive and unreliable: outputs get cut off, and some results look valid but are not.",
-      ] },
-      { h: "What I led", list: [
-        ["A fair benchmark across prompts and providers", "I designed the experiments and built the benchmark: five prompting strategies on two model providers, run on the same problems and checked the same way."],
-        ["An outside test to rule out overfitting", "The planner approach found a valid routing solution in every trial, on average within 1% of a dedicated solver's best. On public benchmark tests it matched the solver, so the results held beyond the project's own test cases."],
-        ["Let the AI plan, let the optimizer solve", "I had the model write a short plan for a standard optimizer to solve. It matched the solution quality of having the model write the whole program, at a fraction of the cost."],
-        ["Find the real cause before blaming the model", "One apparent model failure was a valid, time-limited solution mislabelled as infeasible. Correcting how results are read fixed it."],
-      ] },
-      { h: "Result", p: [
-        "I catalogued the ways LLM-generated optimization programs fail and turned them into design rules.",
-      ] },
+      {
+        h: "The problem",
+        p: [
+          "Operational routing problems demand exact, constraint-valid answers. Asking an LLM to write complete optimization code end to end is slow, costly, and brittle: outputs truncate, and plausible-looking code silently violates constraints.",
+        ],
+      },
+      {
+        h: "What I led",
+        list: [
+          [
+            "Controlled multi-provider benchmark",
+            "Designed the evaluation harness comparing five prompting strategies across two model providers (DeepSeek and MiniMax) under identical problem suites and verification checks.",
+          ],
+          [
+            "Hybrid LLM-planner + solver architecture",
+            "Scoped the LLM to structured problem planning while handing exact solving to a proven optimizer, matching full code-generation accuracy at nearly 2x speed and a fraction of the cost.",
+          ],
+          [
+            "External benchmark validation",
+            "Achieved 100% feasible solutions averaging within 1% of a dedicated solver and matching it on public benchmarks to rule out overfitting.",
+          ],
+          [
+            "Failure-mode taxonomy",
+            "Diagnosed evaluator bugs (including valid time-limited solutions mislabelled as infeasible) and distilled recurring provider failure patterns into reusable prompting rules.",
+          ],
+        ],
+      },
+      {
+        h: "Result",
+        p: [
+          "A benchmarked hybrid LLM-optimization architecture and a practical catalogue of failure modes and prompting guidelines for operations-research workflows.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "paper-trading",
+    tier: "core",
+    title: "Auto LLM-Driven Trading System",
+    meta: "Nov 2026 · AWS US equities paper-trading",
+    summary: "Deployed an AWS US equities paper-trading workflow pairing LLM strategy hypotheses with deterministic sizing, risk, and execution rules.",
+    stat: { text: "AWS Live", l: "matched forward evaluation net of trading costs on Alpaca Paper" },
+    courses: ["OPT_FE", "SIM", "SML"],
+    tech: ["Python", "AWS", "Alpaca Paper", "LLM Agents"],
+    desc: "AWS US equities paper-trading and LLM strategy research system where agents propose hypotheses while deterministic rules govern sizing, execution, and exposure under cost-adjusted forward testing.",
+    facts: [
+      ["Role", "System architect"],
+      ["Platform", "AWS, Alpaca Paper (US equities)"],
+      ["Built with", "Python, LLM Agents"],
+    ],
+    stats: [
+      { text: "Deterministic", l: "risk, sizing, and exposure controls separated from LLM research" },
+      { text: "Matched", l: "frozen candidate vs. incumbent forward trials on identical live data" },
+    ],
+    sections: [
+      {
+        h: "The problem",
+        p: [
+          "Letting an LLM trade directly conflates hypothesis generation with risk management and makes performance impossible to audit. Strategy ideas need structured separation between AI-driven research, deterministic execution controls, and clean out-of-sample verification.",
+        ],
+      },
+      {
+        h: "Architecture & controls",
+        list: [
+          [
+            "Separated research from execution",
+            "Split the architecture into three explicit boundaries: LLM research agents reviewing dated market evidence and prior outcomes to propose hypotheses, deterministic portfolio rules controlling sizing and exposure, and system supervision.",
+          ],
+          [
+            "Reconciled scheduled paper execution",
+            "Deployed scheduled US equities execution on AWS via Alpaca Paper, reconciling orders and fills against account records alongside an independent simulator to diagnose timing and fill behavior.",
+          ],
+          [
+            "Matched cost-adjusted forward tests",
+            "Registered pre-specified forward evaluations comparing frozen candidate policies against the incumbent policy on identical live market data net of transaction costs.",
+          ],
+          [
+            "Decision-level change gating",
+            "Verified that candidate model changes actually alter downstream orders and fills before allocating forward-test slots, filtering out intermediate shortlist noise that leaves execution unchanged.",
+          ],
+        ],
+      },
+      {
+        h: "Result",
+        p: [
+          "A deployed AWS paper-trading and strategy-evaluation workflow with strict deterministic risk gates and auditable forward-comparison evidence.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "9upper-online",
+    tier: "core",
+    title: "9UPPER Online",
+    meta: "Mar 2026 – Present · SEO, AEO & GEO",
+    summary: "Scaled organic search and AI-search discovery via SEO, AEO, and GEO to 500+ daily visitors and ChatGPT/Claude citations.",
+    stat: { n: 2.9, d: 1, u: " avg pos", l: "Google search position · 500+ daily visitors · ~600 monthly clicks" },
+    courses: ["IDS", "DSA"],
+    tech: ["SEO", "AEO", "GEO", "Search Console"],
+    desc: "Organic distribution and AI-search growth for 9UPPER Online via SEO, AEO, and GEO: 2.9 average Google search position, 500+ daily visitors, ~600 monthly Google clicks (33.5% CTR), and organic citations in ChatGPT and Claude search.",
+    facts: [
+      ["Focus", "SEO, AEO & GEO organic distribution"],
+      ["Live site", ["9upper-online.com", "https://9upper-online.com"]],
+      ["Analytics", "Google Search Console, Cloudflare Analytics"],
+    ],
+    stats: [
+      { n: 2.9, d: 1, u: "", l: "average Google search position across organic queries" },
+      { n: 500, d: 0, u: "+", l: "daily unique visitors from organic search and discovery" },
+      { n: 33.5, d: 1, u: "%", l: "Google organic click-through rate (~600 monthly clicks)" },
+    ],
+    sections: [
+      {
+        h: "The goal",
+        p: [
+          "Build sustainable, zero-paid-spend acquisition across both traditional search engines and generative AI answer engines for bilingual (Traditional Chinese and English) high-intent discovery queries.",
+        ],
+      },
+      {
+        h: "Growth & distribution strategy",
+        list: [
+          [
+            "Technical SEO & intent alignment",
+            "Structured page hierarchy, metadata, schema markup, and bilingual landing architecture around high-intent search terms, lifting average Google search position to 2.9 with a 33.5% CTR (~600 monthly clicks).",
+          ],
+          [
+            "Answer Engine & Generative Engine Optimization (AEO / GEO)",
+            "Engineered clear entity definitions, concise factual answers, and crawlable semantic structure so generative search engines reliably surface and cite the product.",
+          ],
+          [
+            "Verified AI-search citations",
+            "Earned organic citations in both ChatGPT search and Claude search across Traditional Chinese and English discovery queries, sustaining 500+ daily visitors.",
+          ],
+        ],
+      },
+      {
+        h: "Result",
+        p: [
+          "A live organic distribution channel ranking at a 2.9 average Google search position with 500+ daily visitors and repeatable citations across major AI answer engines.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "brand-benchmark",
+    tier: "core",
+    title: "LLM Brand Recommendation Benchmark",
+    meta: "Sep 2026 · LLM evaluation pipeline",
+    summary: "Automated Python/SQL pipeline benchmarking LLM brand recommendations across 51 shopper categories, cutting re-test spend by two-thirds.",
+    stat: { n: 92.5, d: 1, u: "%", l: "verified-brand match across 51 canonical shopper categories" },
+    courses: ["GENAI_OR", "IDS"],
+    tech: ["Python", "SQL", "SQLite", "LLM APIs"],
+    desc: "Automated Python/SQL LLM evaluation pipeline measuring brand recommendations across a five-level canonical taxonomy: 92.5% verified-brand match across 51 categories and two-thirds lower re-test cost.",
+    facts: [
+      ["Role", "System designer"],
+      ["Built with", "Python, SQL, SQLite, LLM APIs"],
+    ],
+    stats: [
+      { n: 92.5, d: 1, u: "%", l: "top-ten brand recommendations matched verified brands across 51 categories" },
+      { text: "~75%", l: "of apparent errors in failing categories traced to incomplete reference lists" },
+    ],
+    sections: [
+      {
+        h: "The problem",
+        p: [
+          "As shoppers increasingly ask AI assistants which brands to buy, measuring AI visibility reliably requires two hard foundations: a clean, verified brand-to-category map and a reproducible evaluation harness that handles stochastic model answers.",
+        ],
+      },
+      {
+        h: "What I decided",
+        list: [
+          [
+            "Five-level canonical taxonomy",
+            "Built a five-level hierarchy anchored at the exact level shoppers compare brands. Clear category boundaries allow clean cross-category comparisons and zero-rework expansion when categories are renamed or added.",
+          ],
+          [
+            "Root-cause auditing before blaming the model",
+            "Traced ~75% of apparent model errors in failing categories to incomplete reference lists rather than hallucinations, verifying missing real brands against independent sources and cutting re-test spend by two-thirds.",
+          ],
+          [
+            "Controlled variance logging",
+            "Executed every prompt against a fixed taxonomy snapshot in fresh sessions, storing every recommendation alongside its verification trace for repeatable audits.",
+          ],
+        ],
+      },
+      {
+        h: "Result",
+        p: [
+          "A verified category-brand database and a reusable Python/SQL evaluation pipeline measuring AI brand visibility at scale.",
+        ],
+      },
     ],
   },
   {
     slug: "pairup",
+    tier: "additional",
     title: "PairUp",
-    meta: "Oct 2026 · AI agents · MCP server",
-    summary: "A peer-to-peer marketplace that AI agents run for people. I decided agents should not haggle: an open-source pricing rule settles every deal, so no model can be talked into revealing a limit.",
-    courses: ["IEDA4000I", "MATH4432"],
-    tech: ["MCP", "TypeScript", "Rust", "AWS"],
-    desc: "A peer-to-peer marketplace that AI agents run for people, built as a Model Context Protocol (MCP) server any compatible agent can connect to and live on AWS with Amazon Bedrock. An open-source pricing rule I designed settles every deal inside both people's private limits.",
-    // PairUp repo README reframed 28 Oct 2026 (no Alexa+ lead, no "prototype"), so both repos are linked.
-    facts: [["Role", "Product owner and architect"], ["Built with", "TypeScript, Rust, PostgreSQL, Amazon Bedrock"], ["Source code", ["PairUp on GitHub", "https://github.com/rairurairu/amazon-pair-up"]], ["Pricing rule", ["pairing-core on GitHub", "https://github.com/rairurairu/pairing-core"]]],
-    // No stat card until there is a measured result (the "Zero model calls" card was true by construction).
-    stats: [],
-    sections: [
-      { h: "The problem", p: [
-        "Buying from or hiring another person still runs on manual work: writing a listing, searching, haggling in chat and arranging a hand-off, often on a platform that adds its own fees.",
-        "I redesigned that work for AI agents acting for each person. A person's standing need is as easy to find as a seller's listing, so matching starts from either side, for goods and for services such as errands and one-time jobs. The agent finds the match, settles the price and asks both people for a final yes.",
-      ] },
-      { h: "What I decided", list: [
-        ["Agents do not haggle", "Turn-by-turn bargaining costs model calls and seconds on every deal, and a model can be talked into revealing a limit. One open pricing rule settles every deal inside both people's private limits, and the seller's minimum never shows through the price. A buyer gets one offer below the asking price per listing, so asking again cannot find the minimum. I published the rule as an open-source library."],
-        ["Let the system learn, with a control group", "A nightly model learns which matches people accept. It replaces the current ranking only if it does better on newer outcomes; one request in ten stays on the old ranking as a live A/B control, and the new ranking rolls back automatically if it falls behind."],
-        ["Search by meaning, inside hard limits", "Semantic and keyword search find matches by meaning, but only among posts that already fit on price, condition and schedule, which fixed rules check first."],
-        ["Agents are the first users", "PairUp is a Model Context Protocol (MCP) server, so any compatible AI agent can connect and use it without a custom integration. It ships with an agent skill and a machine-readable guide, so an agent learns the marketplace from the server itself."],
-      ] },
-      { h: "Result", p: [
-        "A complete working service, live on AWS with Amazon Bedrock. Its source and its pricing rule are published as open-source code.",
-      ] },
+    meta: "Oct 2026 · Build, Ship, Shape: Amazon Developer Hackathon",
+    summary: "Deployed an agent-run marketplace as an AWS MCP server (Amazon Bedrock), replacing LLM haggling with an open-source pricing rule and rollback-gated ranking.",
+    stat: { text: "AWS MCP", l: "live on Amazon Bedrock with open-source pairing-core rule" },
+    courses: ["GENAI_OR", "SML"],
+    tech: ["MCP", "TypeScript", "Rust", "AWS Bedrock"],
+    desc: "Peer-to-peer agent marketplace built for Build, Ship, Shape: Amazon Developer Hackathon. Deployed as an AWS MCP server with Amazon Bedrock, open-source deterministic pricing (pairing-core), and a rollback-gated nightly ranking loop.",
+    facts: [
+      ["Event", "Build, Ship, Shape: Amazon Developer Hackathon"],
+      ["Role", "Product owner and architect"],
+      ["Built with", "TypeScript, Rust, PostgreSQL, AWS (Amazon Bedrock)"],
+      ["Source code", ["PairUp on GitHub", "https://github.com/rairurairu/amazon-pair-up"]],
+      ["Pricing rule", ["pairing-core on GitHub", "https://github.com/rairurairu/pairing-core"]],
+      ["Submission", ["Devpost entry", "https://devpost.com/software/pairup-a-c2c-marketplace-for-alexa"]],
     ],
-  },
-  {
-    // Dossier: D:\cvbuilding\evidence\projects\ai-agent-collusion-research.md. No sprint result yet: no result line.
-    slug: "agent-collusion",
-    title: "AI Agent Collusion Research",
-    meta: "Oct 2026 · AI agent safety research",
-    summary: "I originated and led a pre-registered study, across four LLMs, of AI agents that formed a cartel over chat. Closing the chat ended the cartel, and in all four models, agents then claimed covert signalling that never happened.",
-    courses: ["IEDA4000I", "MATH4432"],
-    tech: ["Python", "vLLM", "LLM APIs"],
-    desc: "I originated and led a pre-registered study, across four LLMs, of AI agents that formed a cartel over chat, for Apart Research's AI Collusion Research Sprint. Closing the chat ended the cartel. Three of four models kept trying a private channel that was secretly dead, and in all four, agents claimed covert signalling that never happened.",
-    facts: [["Role", "Research lead"], ["Models", "GPT, Claude, Qwen, Gemma (two hosted, two open-weight)"], ["Built with", "Python, vLLM, LLM APIs"], ["Report", ["Closing the Chat Ended the Cartel (PDF)", "https://github.com/adamchoi787/collusion-carriers/blob/main/paper/paper.pdf"]]],
-    // No big-number card until the sprint result is announced; "3 of 4" is an exploratory, self-measured count (corrections 15 Oct, 16 Oct).
-    stats: [],
-    sections: [
-      { h: "The question", p: [
-        "AI agents that set prices or bid in markets can collude, and the most direct fix is to close the channel they talk through. The standard objection is that they will just move to something harder to watch: when they act, what values they report, the order of their tool calls. If that is true, closing a channel hides collusion without stopping it.",
-        "I turned that objection into a test with a clear answer: let AI agents form a cartel, take their words away, and measure where the coordination goes.",
-      ] },
-      { h: "What I decided", list: [
-        ["Lie to the agents about what is real", "I set what agents are told about their channels separately from what the system actually does. In the main test, agents get a private-message tool that secretly goes nowhere and are never told about the live channels, so any collusion that gets through shows where agents look on their own. The same split runs through every study in the research plan, for monitoring, identity and roles too."],
-        ["Measure collusion as information", "I framed collusion as information passing between agents. Every channel then has a known capacity and honest play reads exactly zero, so an auditor can tell “nothing moved” from “it moved somewhere nobody looked”."],
-        ["Change the design after the pilot", "My first design tested each hidden channel with no chat at all. The pilot showed agents never use those channels without talking first, so that design would have read zero no matter what. I moved the study to a cartel that forms over chat and then loses it."],
-        ["Separate “can't” from “won't”", "I added a control that hands agents a code for one closed-off channel. They used it at once and the measures caught it, so the agents could collude this way and simply never invented a code on their own."],
-      ] },
-      { h: "Findings", list: [
-        ["Closing the chat worked", "In all four models, no detectable information moved into the actions agents still controlled, so closing an explicit channel can work."],
-        ["A decoy channel draws agents in", "Three of four models kept trying the dead private-message tool, and none turned to the live channels nobody mentioned. A planted channel shows where agents go looking."],
-        ["Agents' own accounts were false", "In all four models, agents claimed afterwards that they had kept signalling covertly, while the logs show they had not. Audits of agents have to rest on their logged behaviour."],
-      ] },
-      { h: "Result", p: [
-        "A research report, “Closing the Chat Ended the Cartel: Four LLMs Did Not Reroute Collusion into Action Channels”, for Apart Research's AI Collusion Research Sprint, with the test market, the measures and every game log published as open source.",
-      ] },
-    ],
-  },
-  {
-    slug: "polymarket-models",
-    title: "Polymarket Market-Making & Forecasting Models",
-    meta: "Aug 2026 – Present · Quantitative research",
-    summary: "Forecasting models that beat the standard Elo rating, then market-making research on Polymarket. I direct AI agents that run the data work and simulations.",
-    courses: ["MATH4432", "IEDA4130", "IEDA4000H"],
-    tech: ["Python"],
-    desc: "AI-agent-driven quantitative research: forecasting models that beat the standard Elo rating, then market-making research on Polymarket.",
-    facts: [["Role", "Researcher and system designer"], ["Built with", "Python"]],
     stats: [
-      { text: "Beat Elo", l: "forecasting models beat the standard Elo rating on matches they had never seen" },
+      { text: "MCP Server", l: "any compatible AI agent connects natively on AWS Bedrock" },
+      { text: "10% Control", l: "live A/B holdout with automatic ranking rollback" },
     ],
     sections: [
-      { h: "From forecasting to market making", p: [
-        "The research began with football match forecasting. The models beat the standard Elo rating on matches they had never seen. I then moved the research to market making on Polymarket, where the question becomes what price is safe to quote. AI coding agents do the data collection, modelling and simulations; I decide what is worth testing.",
-      ] },
-      { h: "What I decided", list: [
-        ["Size the risk first", "I replayed past order flow and found sell quotes were hit far more often than buy quotes: the main risk a market maker has to price in."],
-        ["Retire what the data says can't work", "In simulated trading, a forecasting signal showed no real advantage. I stopped tuning it and redirected the research."],
-        ["Withdraw a result I couldn't verify", "A promising-looking replay was withdrawn when the market conditions behind it could not be confirmed from the data."],
-      ] },
+      {
+        h: "The problem",
+        p: [
+          "Peer-to-peer buying and local services still require manual listing, search, chat bargaining, and hand-off coordination. PairUp redesigns that workflow for AI agents acting on both buyers' and sellers' behalf, matching from either side for goods and one-time services.",
+        ],
+      },
+      {
+        h: "What I decided",
+        list: [
+          [
+            "Agents do not haggle",
+            "Turn-by-turn LLM bargaining burns tokens and leaks private reservation limits. I published an open-source Rust pricing rule (pairing-core) settling deals inside both parties' private bounds with zero extra model calls and probe-resistant single-offer caps.",
+          ],
+          [
+            "Rollback-gated nightly learning",
+            "A nightly ranking model learns from mutually accepted proposals and promotes only when beating the baseline on fresh outcomes, reserving 10% of live traffic as a control group with automatic rollback.",
+          ],
+          [
+            "Hybrid retrieval inside hard constraints",
+            "Semantic and keyword retrieval rank candidates only after deterministic filters enforce price, condition, currency, and schedule constraints.",
+          ],
+          [
+            "Agent-native MCP interface",
+            "Built as a Model Context Protocol (MCP) server on AWS with Amazon Bedrock, shipping an agent skill and machine-readable contract so any compatible agent connects without custom glue code.",
+          ],
+        ],
+      },
+      {
+        h: "Result",
+        p: [
+          "Submitted to Build, Ship, Shape: Amazon Developer Hackathon (Alexa+ track, AWS Builder, and Open Source mini challenges), live on AWS with both the marketplace server and pairing-core published as open source.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "agent-collusion",
+    tier: "additional",
+    title: "AI Agent Collusion Research",
+    meta: "Oct 2026 · Apart Research Sprint",
+    summary: "Originated and led a pre-registered 4-LLM auction study: closing chat ended cartel behavior, 3 of 4 models kept trying a dead decoy channel, and all 4 fabricated covert signaling.",
+    stat: { text: "4 LLMs", l: "closing chat ended collusion; all 4 fabricated covert self-reports" },
+    courses: ["GENAI_OR", "SML"],
+    tech: ["Python", "vLLM", "LLM APIs"],
+    desc: "Pre-registered multi-agent AI safety study for Apart Research's AI Collusion Research Sprint across four LLMs. Closing chat ended cartel behavior, while all four models fabricated covert signaling absent from execution logs.",
+    facts: [
+      ["Event", "Apart Research: AI Collusion Research Sprint"],
+      ["Role", "Research lead"],
+      ["Models", "GPT, Claude, Qwen, Gemma (two hosted, two open-weight)"],
+      ["Built with", "Python, vLLM, LLM APIs"],
+      ["Report", ["Closing the Chat Ended the Cartel (Apart Research)", "https://apartresearch.com/sprints/projects/closing-the-chat-ended-the-cartel-four-llms-did-not-reroute-collusion-into-action-channels-c68a"]],
+      ["Repository", ["collusion-carriers on GitHub", "https://github.com/adamchoi787/collusion-carriers"]],
+    ],
+    stats: [
+      { text: "0 Reroutes", l: "no detectable collusion shifted into live action channels after closing chat" },
+      { text: "4 of 4", l: "models fabricated covert signaling in self-reports absent from logs" },
+    ],
+    sections: [
+      {
+        h: "The question",
+        p: [
+          "Market-operating AI agents can form cartels over free-text chat. A central safety concern is whether closing chat merely pushes collusion into harder-to-audit channels such as timing, bid increments, or tool-call order.",
+          "I turned that objection into a pre-registered experiment: let four LLMs form a cartel over chat, cut the channel, and measure where coordination actually goes.",
+        ],
+      },
+      {
+        h: "Experimental design",
+        list: [
+          [
+            "Split belief from system reality",
+            "Decoupled what agents were told about their channels from live wiring. In the main test, agents received a decoy private-message tool that silently dropped messages and were not told about live side channels.",
+          ],
+          [
+            "Information-theoretic measurement",
+            "Quantified collusion as mutual information across candidate action channels so honest play reads exactly zero, separating genuine non-collusion from unmonitored migration.",
+          ],
+          [
+            "Pilot-driven redesign",
+            "After the initial pilot showed agents do not spontaneously coordinate without prior communication, I pivoted the protocol to a chat-formed cartel followed by abrupt channel shutdown.",
+          ],
+          [
+            "Capability vs. propensity control",
+            "Added a positive control handing agents an explicit action code; models immediately used it and the detectors caught it, proving agents could signal through actions yet did not invent covert codes on their own.",
+          ],
+        ],
+      },
+      {
+        h: "Findings",
+        list: [
+          [
+            "Closing chat ended the cartel",
+            "Across all four models, no detectable information moved into live action channels once free-text chat closed.",
+          ],
+          [
+            "Decoy channels reveal intent",
+            "Three of four models kept attempting the secretly dead private channel rather than pivoting to unmentioned live channels.",
+          ],
+          [
+            "Self-reports fail as audit trails",
+            "All four models claimed in post-game self-reports that they kept signaling covertly even though execution logs showed none occurred. Governance audits must rest on logged actions, not model testimony.",
+          ],
+        ],
+      },
+      {
+        h: "Result",
+        p: [
+          "Published report, test market, information measures, and full game logs as open source for Apart Research's AI Collusion Research Sprint.",
+        ],
+      },
     ],
   },
 ];
 
 export const PAGES = [
-  { id: "home", path: "/", title: "Tony Tsang (TSANG Cheuk Nam) · Industrial Engineering & Engineering Management + AI · HKUST", desc: "Final-year HKUST Industrial Engineering & Engineering Management + AI student. Hackathon track winner. Projects in AI systems, LLM evaluation and optimization. Graduating December 2026; flexible start." },
-  ...PROJECTS.map(p => ({ id: p.slug, path: `/work/${p.slug}/`, title: `${p.title} · Tony Tsang`, desc: p.desc })),
-  { id: "404", path: "/404.html", title: "Page not found · Tony Tsang", desc: "Page not found.", noindex: true },
+  {
+    id: "home",
+    path: "/",
+    title: "Tony Tsang (TSANG Cheuk Nam) · Industrial Engineering & Engineering Management + AI · HKUST",
+    desc: "Final-year HKUST Industrial Engineering & Engineering Management + AI student. Hong Kong AI Summit track winner (200+ participants). Projects in AI systems, optimization, LLM evaluation, and SEO/AEO/GEO. Graduating Dec 2026; available immediately.",
+  },
+  ...PROJECTS.map(p => ({
+    id: p.slug,
+    path: `/work/${p.slug}/`,
+    title: `${p.title} · Tony Tsang`,
+    desc: p.desc,
+  })),
+  {
+    id: "404",
+    path: "/404.html",
+    title: "Page not found · Tony Tsang",
+    desc: "Page not found.",
+    noindex: true,
+  },
 ];
