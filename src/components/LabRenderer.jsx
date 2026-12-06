@@ -10,6 +10,7 @@ import {
   PolymarketMicrostructureLab,
   BarricadeArenaEmbed,
   PersonalAgentArchLab,
+  AtsAblationLab,
 } from "./InteractiveLabsB.jsx";
 
 export function LabRenderer({ kind }) {
@@ -32,6 +33,8 @@ export function LabRenderer({ kind }) {
       return <BarricadeArenaEmbed />;
     case "personal-agent":
       return <PersonalAgentArchLab />;
+    case "ats-ablation":
+      return <AtsAblationLab />;
     default:
       return null;
   }

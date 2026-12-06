@@ -182,3 +182,119 @@ export function PersonalAgentArchLab() {
     </div>
   );
 }
+
+export function AtsAblationLab() {
+  const [view, setView] = useState("compute");
+  const isCompute = view === "compute";
+
+  const computeBars = [
+    {
+      label: "Skill Agent (SKILL.md loop · 22.3 turns · 29.3 tool calls)",
+      val: "23.9x",
+      sub: "3,080M nano-AIU · 5.3 min",
+      pct: 100,
+      tone: "amber",
+    },
+    {
+      label: "Raw Agent (free-form loop · 9.0 turns · 9.3 tool calls)",
+      val: "6.9x",
+      sub: "882M nano-AIU · 2.0 min",
+      pct: 29,
+      tone: "muted",
+    },
+    {
+      label: "Component System (ours · 2.0 turns · 0 tool calls)",
+      val: "1.0x",
+      sub: "129M nano-AIU · 0 tool tokens",
+      pct: 5,
+      tone: "emerald",
+    },
+    {
+      label: "Deterministic Control (0-LLM scheduled baseline)",
+      val: "0.0x",
+      sub: "0 LLM compute · 0.00% drift",
+      pct: 1,
+      tone: "acc",
+    },
+  ];
+
+  const auditRows = [
+    {
+      arm: "Raw Agent (Free-Form)",
+      score: "2.67 / 8",
+      ew: "+4.26% .. +41.39%",
+      note: "3/3 leaked adjusted_close; skipped next-open lag & purged WF-CV",
+      ok: false,
+    },
+    {
+      arm: "Skill Agent (SKILL.md)",
+      score: "7.67 / 8",
+      ew: "+28.44% .. +70.68%",
+      note: "Silent +43.2 pp split double-counting bug in Trial #3",
+      ok: false,
+    },
+    {
+      arm: "Component System (Ours)",
+      score: "8.00 / 8",
+      ew: "+27.49% (0.00% drift)",
+      note: "Tool-denied JSON boundary + fail-closed AST & ledger gates",
+      ok: true,
+    },
+    {
+      arm: "Deterministic (0-LLM)",
+      score: "8.00 / 8",
+      ew: "+27.49% (0.00% drift)",
+      note: "Bit-for-bit baseline for daily scheduled operations",
+      ok: true,
+    },
+  ];
+
+  return (
+    <div className="lab-card">
+      <div className="lab-head">
+        <div>
+          <span className="lab-kicker">Controlled 4-arm architecture ablation · Same model &amp; 9-ETF panel</span>
+          <strong>{isCompute ? "The 23.9x Skill Tax vs. bounded LLM components" : "8-invariant anti-leakage & benchmark integrity audit"}</strong>
+        </div>
+        <div className="lab-pills" role="tablist">
+          <button type="button" role="tab" aria-selected={isCompute} className={`lab-pill${isCompute ? " is-active" : ""}`} onClick={() => setView("compute")}>Compute &amp; Efficiency</button>
+          <button type="button" role="tab" aria-selected={!isCompute} className={`lab-pill${!isCompute ? " is-active" : ""}`} onClick={() => setView("audit")}>8-Invariant Audit</button>
+        </div>
+      </div>
+      <p className="lab-sub">
+        {isCompute
+          ? "Twelve controlled trials (3 per arm) on the exact same frozen 626-session 9-ETF panel and frontier model. Separating LLMs into 2-turn tool-denied components cuts compute 23.9x per run (and projects 168x annual savings on a hybrid weekly-research + daily-deterministic 24/7 schedule)."
+          : "Every run was scored against 8 binary invariants (no adjusted_close, next-open lag, purged WF-CV, 2x cost stress, prefix causality <= 1e-12, DSR/PBO/SPA, SQLite ledger, equal-weight benchmark accuracy)."}
+      </p>
+      {isCompute ? (
+        <div className="bench-list">
+          {computeBars.map(b => (
+            <div className="bench-row" key={b.label}>
+              <div className="bench-top">
+                <span className="bench-name">{b.label}</span>
+                <span className="bench-nums"><strong>{b.val}</strong><small>{b.sub}</small></span>
+              </div>
+              <div className="bench-track">
+                <div className={`bench-fill is-${b.tone}`} style={{ width: `${b.pct}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="matrix-table">
+          <div className="mx-row mx-head">
+            <span>Architecture Arm</span><span>Invariants</span><span>Reported EW Return</span><span>Observed Behavior</span>
+          </div>
+          {auditRows.map(r => (
+            <div className="mx-row" key={r.arm}>
+              <strong>{r.arm}</strong>
+              <span className={r.ok ? "mx-ok" : "mx-warn"}>{r.score}</span>
+              <span className={r.ok ? "mx-ok" : "mx-warn"}>{r.ew}</span>
+              <span>{r.note}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

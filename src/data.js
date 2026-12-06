@@ -307,53 +307,91 @@ export const PROJECTS = [
     slug: "paper-trading",
     tier: "core",
     title: "Auto LLM-Driven Trading System",
-    meta: "Nov 2026 · AWS US equities paper-trading",
-    summary: "Deployed an AWS US equities paper-trading workflow pairing LLM strategy hypotheses with deterministic sizing, risk, and execution rules.",
-    stat: { text: "AWS Live", l: "matched forward evaluation net of trading costs on Alpaca Paper" },
+    meta: "Nov – Dec 2026 · AWS paper-trading & open-source quant workbench",
+    summary: "Built an AWS US equities paper-trading system and open-source quant workbench (ats-quant-kit) treating LLMs as bounded components behind deterministic gates, cutting compute 23.9x vs. skill-wrapped agent loops while holding 8/8 invariants.",
+    stat: { text: "23.9x less", l: "compute than skill-wrapped agent loops · 8/8 invariants · 0.00% drift" },
     courses: ["OPT_FE", "SIM", "SML"],
-    tech: ["Python", "AWS", "Alpaca Paper", "LLM Agents"],
-    desc: "AWS US equities paper-trading and LLM strategy research system where agents propose hypotheses while deterministic rules govern sizing, execution, and exposure under cost-adjusted forward testing.",
+    tech: ["Python", "SQLite", "AWS", "LLM Agents"],
+    desc: "AWS US equities paper-trading system and open-source quantitative workbench (ats-quant-kit) proving that separating LLMs as bounded components cuts compute 23.9x vs. skill-wrapped agent loops while enforcing 8/8 anti-leakage and statistical promotion gates.",
     facts: [
-      ["Role", "System architect"],
-      ["Platform", "AWS, Alpaca Paper (US equities)"],
-      ["Built with", "Python, LLM Agents"],
+      ["Role", "System architect & researcher"],
+      ["Platform", "AWS, Alpaca Paper (US equities), Swappable Agent CLIs"],
+      ["Built with", "Python, SQLite, AWS, Alpaca Paper"],
+      ["Repository", ["ats-quant-kit on GitHub (MIT)", "https://github.com/rairurairu/ats-quant-kit"]],
+      ["Full report", ["Intelligence as a Component (PDF)", "/docs/ats-quant-kit-report.pdf"]],
     ],
     stats: [
-      { text: "Deterministic", l: "risk, sizing, and exposure controls separated from LLM research" },
-      { text: "Matched", l: "frozen candidate vs. incumbent forward trials on identical live data" },
+      { text: "23.9x", l: "lower compute than skill-wrapped agent loops on the same frontier model" },
+      { text: "8 / 8", l: "anti-leakage and statistical invariants passed with 0.00% benchmark drift" },
+      { text: "4 / 4", l: "independent Decimal, planted look-ahead, and placebo checks passed (0 diff)" },
     ],
     sections: [
       {
-        h: "The problem",
+        h: "The thesis: intelligence as a component, deterministic code as gatekeeper",
         p: [
-          "Letting an LLM trade directly conflates hypothesis generation with risk management and makes performance impossible to audit. Strategy ideas need structured separation between AI-driven research, deterministic execution controls, and clean out-of-sample verification.",
+          "Placing an LLM chat loop or skill-wrapped agent swarm in charge of recurring 24/7 workflows conflates reasoning with repeatable execution. In quantitative finance, unguarded agent loops introduce silent look-ahead leakage via backward-adjusted prices, unrecorded multiple testing, and circular self-verification.",
+          "Both the deployed AWS Autonomous Trading System (ATS) and its open-source extraction (ats-quant-kit) invert the control loop: deterministic Python scripts own clocks, split-basis integrity, causal AST validation, purged walk-forward CV, an append-only SQLite trial ledger, and formal promotion gates, while swappable AI agent CLIs (Claude Code, Codex, Copilot CLI, WorkSwarm, or APIs) plug in solely as tool-denied, schema-validated 2-turn JSON components.",
         ],
       },
       {
-        h: "Architecture & controls",
+        h: "Architecture & anti-leakage controls",
         list: [
           [
-            "Separated research from execution",
-            "Split the architecture into three explicit boundaries: LLM research agents reviewing dated market evidence and prior outcomes to propose hypotheses, deterministic portfolio rules controlling sizing and exposure, and system supervision.",
+            "Brain-hand separation across swappable agent CLIs",
+            "Every LLM backend implements one stateless JSON proposal and skeptical-review contract with tool execution disabled, guaranteeing zero framework lock-in and zero broker or ledger write authority.",
           ],
           [
-            "Reconciled scheduled paper execution",
-            "Deployed scheduled US equities execution on AWS via Alpaca Paper, reconciling orders and fills against account records alongside an independent simulator to diagnose timing and fill behavior.",
+            "Causal AST guard & interior prefix causality",
+            "Explicitly bans retroactive adjusted_close and negative lags in factor expressions, replacing them with forward-compounded causal total returns and verifying interior truncation prefix causality to 1e-12.",
           ],
           [
-            "Matched cost-adjusted forward tests",
-            "Registered pre-specified forward evaluations comparing frozen candidate policies against the incumbent policy on identical live market data net of transaction costs.",
+            "Append-only trial ledger & formal promotion gates",
+            "Records every tested return vector in SQLite to track correlation-adjusted effective trials, enforcing CSCV/PBO, autocorrelation-adjusted DSR, Hansen SPA, 2x cost stress, and placebo blocking before promotion.",
           ],
           [
-            "Decision-level change gating",
-            "Verified that candidate model changes actually alter downstream orders and fills before allocating forward-test slots, filtering out intermediate shortlist noise that leaves execution unchanged.",
+            "Reconciled AWS Alpaca Paper execution",
+            "Deployed scheduled US equities paper execution on AWS with a loopback Control Terminal and matched forward tests; catching a real 1-for-16 reverse split (INLF) with missing broker split records drove explicit split-basis validation.",
           ],
         ],
       },
       {
-        h: "Result",
+        h: "Controlled 4-arm LLM architecture ablation",
+        list: [
+          [
+            "Raw agents fail quietly (2.67/8 compliance)",
+            "Across 3 runs on the frozen 626-session 9-ETF panel and the same frontier model, free-form agents leaked adjusted_close in 3/3 runs, skipped next-open execution lag and purged walk-forward CV, and produced a 37.1 pp spread on the equal-weight benchmark.",
+          ],
+          [
+            "The 23.9x Skill Tax paradox (7.67/8 compliance)",
+            "Encoding all eight anti-leakage rules in SKILL.md improved checklist adherence, but forced agents to rewrite statistical pipelines each run (22.3 turns, 29.3 tool calls, 23.9x higher compute) and still hit a silent +43.2 pp split double-counting bug in Trial #3.",
+          ],
+          [
+            "Component stability at 24/7 scale (8/8 compliance)",
+            "Invoking the exact same model as a 2-turn tool-denied component eliminated tool-schema overhead (0 tool tokens), locked 8/8 invariants with 0.00% benchmark drift, and projects 168x annual compute savings under a hybrid weekly-research plus daily-deterministic schedule.",
+          ],
+        ],
+      },
+      {
+        h: "Empirical findings & scientific falsification",
+        list: [
+          [
+            "Cross-harness bit-for-bit invariance & gate discipline",
+            "Copilot CLI and deterministic control matched to floating-point precision (prefix diff 0.0), while live WorkSwarm independently proposed a lower-turnover 10-day momentum factor; all superficially profitable signals (+13% to +27% net) were rejected by statistical and equal-weight gates.",
+          ],
+          [
+            "Payoff matrices & longitudinal ATS negative findings",
+            "Swept 20-cell horizon-by-cost and 16-cell strategy-by-regime matrices showing daily-rebalance cost collapse (+24.2% gross to -8.9% net at 35 bps/side). Earlier ATS audits used Hansen SPA (p = 0.9926) to block an unprofitable 12-to-15 slot expansion and prevented -76 to -284 bps drag from legacy exit overlays across 3,065 episodes.",
+          ],
+          [
+            "Non-circular independent verification (4/4 passed)",
+            "Verified pure-Python Decimal fills on a hand-checkable HKD trial (zero difference), rejected 4/4 planted look-ahead expressions, blocked planted placebo noise, and matched 538-period equal-weight compounding to 0.0.",
+          ],
+        ],
+      },
+      {
+        h: "Open-source release",
         p: [
-          "A deployed AWS paper-trading and strategy-evaluation workflow with strict deterministic risk gates and auditable forward-comparison evidence.",
+          "Released ats-quant-kit under the MIT License for zero-credential CPU reproduction alongside the complete technical report, and submitted three focused upstream interoperability pull requests to openJiuwen-ai/jiuwenswarm (currently open for maintainer review). Paper-first and live-disabled: real-money execution is strictly outside agent authority.",
         ],
       },
     ],
