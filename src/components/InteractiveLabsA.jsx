@@ -3,11 +3,11 @@ import { useState } from "react";
 const CLUSTERS = [
   {
     id: "A",
-    name: "Trust & image",
+    name: "Trust & social image",
     stakeholders: "Insurer · Customer",
-    pain: "People distrust fine print and denied claims, and fear opaque AI decisions.",
-    solution: "Users set their own monthly budget (zero upsell fear), automatic trigger payouts prove claims pay, and AI can only approve or refer to a human, never decline.",
-    unlock: "Rebuilds insurance trust by architecture rather than marketing.",
+    pain: "Deep social stigma against insurers and insurance agents: people resent pushy sales pitches, assume insurers look for fine-print excuses to deny claims, and fear opaque AI decisions.",
+    solution: "Repackages insurance into a self-serve monthly subscription where users set their own budget (zero sales pressure or upsell), automatic trigger payouts prove it pays, and AI can only approve or refer to a human, never decline.",
+    unlock: "Rebuilds public trust and removes sales-agent stigma by product architecture rather than marketing.",
   },
   {
     id: "B",
