@@ -280,6 +280,9 @@ function Home() {
               <span className="m">{m.kicker}</span>
               <h3>{m.t}</h3>
               <p>{m.d}</p>
+              {m.href && (
+                <a className="award-link" href={m.href} target="_blank" rel="noreferrer">{m.linkLabel}</a>
+              )}
             </Reveal>
           ))}
         </div>

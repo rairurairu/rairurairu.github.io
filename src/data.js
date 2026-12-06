@@ -147,9 +147,11 @@ export const LANGUAGES = ["Cantonese (native)", "English (fluent)", "Mandarin (f
 
 export const MORE = [
   {
-    kicker: "Infrastructure",
-    t: "Self-Hosted Personal AI Agent",
-    d: "Operates an always-on personal AI agent and coding-agent workflow on a home Linux server reachable by phone, with persistent turn continuity and failure-derived guardrails.",
+    kicker: "Media Automation",
+    t: "Automated Short-Form Video Pipeline",
+    d: "Built an automated end-to-end production workflow generating stylized quantitative finance YouTube Shorts across a 30-day publishing run, automating scripting, visual styling, voice synthesis, and rendering.",
+    href: "https://www.youtube.com/@quant2die",
+    linkLabel: "Watch @quant2die on YouTube ↗",
   },
   {
     kicker: "Competitions",
