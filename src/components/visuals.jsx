@@ -1,89 +1,88 @@
-// Clean architectural micro-diagrams for project cards to replace text-only visual monotony.
-// Pure inline SVG with hairline studio-dark geometry; zero heavy images or clutter.
+// Visual artifact previews for homepage project cards:
+// real screenshots/slides where available, bespoke studio-dark data cards otherwise.
+import { PROJECT_MEDIA } from "../project-media.js";
 
-export function ProjectVisual({ slug }) {
+function StudioCardSvg({ slug }) {
   switch (slug) {
-    case "llm-optimization":
-      return (
-        <div className="pviz" aria-hidden="true">
-          <svg viewBox="0 0 360 76" fill="none">
-            <rect x="2" y="16" width="88" height="44" rx="10" className="pv-box" />
-            <text x="46" y="36" textAnchor="middle" className="pv-t">LLM Planner</text>
-            <text x="46" y="50" textAnchor="middle" className="pv-sub">DeepSeek / MiniMax</text>
-            <path d="M94 38H126" className="pv-line pv-acc" />
-            <path d="M122 33L128 38L122 43" className="pv-line pv-acc" />
-            <rect x="132" y="16" width="96" height="44" rx="10" className="pv-box pv-hi" />
-            <text x="180" y="36" textAnchor="middle" className="pv-t">Exact Solver</text>
-            <text x="180" y="50" textAnchor="middle" className="pv-sub">Pyomo · 100% valid</text>
-            <path d="M232 38H262" className="pv-line pv-acc" />
-            <path d="M258 33L264 38L258 43" className="pv-line pv-acc" />
-            <rect x="268" y="16" width="90" height="44" rx="10" className="pv-box" />
-            <text x="313" y="36" textAnchor="middle" className="pv-t pv-val">&lt;1% gap</text>
-            <text x="313" y="50" textAnchor="middle" className="pv-sub">~2x faster</text>
-          </svg>
-        </div>
-      );
-    case "paper-trading":
-      return (
-        <div className="pviz" aria-hidden="true">
-          <svg viewBox="0 0 360 76" fill="none">
-            <rect x="2" y="16" width="96" height="44" rx="10" className="pv-box" />
-            <text x="50" y="36" textAnchor="middle" className="pv-t">LLM Research</text>
-            <text x="50" y="50" textAnchor="middle" className="pv-sub">Strategy proposals</text>
-            <path d="M102 38H128" className="pv-line pv-acc" />
-            <path d="M124 33L130 38L124 43" className="pv-line pv-acc" />
-            <rect x="134" y="16" width="102" height="44" rx="10" className="pv-box pv-hi" />
-            <text x="185" y="36" textAnchor="middle" className="pv-t">Fixed Rules</text>
-            <text x="185" y="50" textAnchor="middle" className="pv-sub">Sizing &amp; risk limits</text>
-            <path d="M240 38H264" className="pv-line pv-acc" />
-            <path d="M260 33L266 38L260 43" className="pv-line pv-acc" />
-            <rect x="270" y="16" width="88" height="44" rx="10" className="pv-box" />
-            <text x="314" y="36" textAnchor="middle" className="pv-t pv-val">AWS Paper</text>
-            <text x="314" y="50" textAnchor="middle" className="pv-sub">Matched fills</text>
-          </svg>
-        </div>
-      );
-    case "9upper-online":
-      return (
-        <div className="pviz" aria-hidden="true">
-          <svg viewBox="0 0 360 76" fill="none">
-            <rect x="2" y="16" width="96" height="44" rx="10" className="pv-box" />
-            <text x="50" y="36" textAnchor="middle" className="pv-t">SEO · AEO · GEO</text>
-            <text x="50" y="50" textAnchor="middle" className="pv-sub">Bilingual entities</text>
-            <path d="M102 38H128" className="pv-line pv-acc" />
-            <path d="M124 33L130 38L124 43" className="pv-line pv-acc" />
-            <rect x="134" y="16" width="102" height="44" rx="10" className="pv-box pv-hi" />
-            <text x="185" y="36" textAnchor="middle" className="pv-t pv-val">Google Search</text>
-            <text x="185" y="50" textAnchor="middle" className="pv-sub">33.5% CTR · ~600/mo</text>
-            <path d="M240 38H264" className="pv-line pv-acc" />
-            <path d="M260 33L266 38L260 43" className="pv-line pv-acc" />
-            <rect x="270" y="16" width="88" height="44" rx="10" className="pv-box" />
-            <text x="314" y="36" textAnchor="middle" className="pv-t">AI Citations</text>
-            <text x="314" y="50" textAnchor="middle" className="pv-sub">ChatGPT &amp; Claude</text>
-          </svg>
-        </div>
-      );
     case "brand-benchmark":
       return (
-        <div className="pviz" aria-hidden="true">
-          <svg viewBox="0 0 360 76" fill="none">
-            <rect x="2" y="16" width="96" height="44" rx="10" className="pv-box" />
-            <text x="50" y="36" textAnchor="middle" className="pv-t">5-Level Taxon.</text>
-            <text x="50" y="50" textAnchor="middle" className="pv-sub">51 shopper nodes</text>
-            <path d="M102 38H128" className="pv-line pv-acc" />
-            <path d="M124 33L130 38L124 43" className="pv-line pv-acc" />
-            <rect x="134" y="16" width="102" height="44" rx="10" className="pv-box pv-hi" />
-            <text x="185" y="36" textAnchor="middle" className="pv-t pv-val">SQL Verifier</text>
-            <text x="185" y="50" textAnchor="middle" className="pv-sub">~75% ref-gap audit</text>
-            <path d="M240 38H264" className="pv-line pv-acc" />
-            <path d="M260 33L266 38L260 43" className="pv-line pv-acc" />
-            <rect x="270" y="16" width="88" height="44" rx="10" className="pv-box" />
-            <text x="314" y="36" textAnchor="middle" className="pv-t">2/3 Lower</text>
-            <text x="314" y="50" textAnchor="middle" className="pv-sub">Re-test cost</text>
-          </svg>
-        </div>
+        <svg viewBox="0 0 420 200" fill="none" aria-hidden="true">
+          <rect x="16" y="18" width="388" height="164" rx="14" className="pv-box" />
+          <text x="34" y="46" className="pv-sub">5-LEVEL CANONICAL TAXONOMY · 51 CATEGORIES</text>
+          <text x="34" y="84" className="pv-t">Verified-brand match</text>
+          <text x="384" y="84" textAnchor="end" className="pv-t pv-val">92.5%</text>
+          <rect x="34" y="94" width="350" height="10" rx="5" className="pv-track" />
+          <rect x="34" y="94" width="324" height="10" rx="5" fill="#34d399" />
+          <text x="34" y="132" className="pv-t">Apparent errors from incomplete reference lists</text>
+          <text x="384" y="132" textAnchor="end" className="pv-t pv-val">~75%</text>
+          <rect x="34" y="142" width="350" height="10" rx="5" className="pv-track" />
+          <rect x="34" y="142" width="262" height="10" rx="5" fill="#6d8bff" />
+        </svg>
+      );
+    case "agent-collusion":
+      return (
+        <svg viewBox="0 0 420 200" fill="none" aria-hidden="true">
+          <rect x="16" y="18" width="388" height="164" rx="14" className="pv-box" />
+          <text x="34" y="46" className="pv-sub">4-LLM AUCTION EXPERIMENT · CHAT SHUTDOWN</text>
+          <rect x="34" y="64" width="108" height="96" rx="10" className="pv-box pv-hi" />
+          <text x="88" y="106" textAnchor="middle" className="pv-big">0</text>
+          <text x="88" y="128" textAnchor="middle" className="pv-sub">LIVE REROUTES</text>
+          <rect x="156" y="64" width="108" height="96" rx="10" className="pv-box" />
+          <text x="210" y="106" textAnchor="middle" className="pv-big">3 / 4</text>
+          <text x="210" y="128" textAnchor="middle" className="pv-sub">DECOY ATTEMPTS</text>
+          <rect x="278" y="64" width="108" height="96" rx="10" className="pv-box" />
+          <text x="332" y="106" textAnchor="middle" className="pv-big pv-amber">4 / 4</text>
+          <text x="332" y="128" textAnchor="middle" className="pv-sub">FALSE SELF-REPORT</text>
+        </svg>
+      );
+    case "polymarket-quant":
+      return (
+        <svg viewBox="0 0 420 200" fill="none" aria-hidden="true">
+          <rect x="16" y="18" width="388" height="164" rx="14" className="pv-box" />
+          <text x="34" y="46" className="pv-sub">ORDER-BOOK REPLAY · ADVERSE SELECTION</text>
+          <text x="34" y="88" className="pv-t">Passive sell quotes crossed</text>
+          <text x="384" y="88" textAnchor="end" className="pv-t pv-amber">~4.5x</text>
+          <rect x="34" y="98" width="350" height="12" rx="6" className="pv-track" />
+          <rect x="34" y="98" width="315" height="12" rx="6" fill="#f59e0b" />
+          <text x="34" y="136" className="pv-t">Passive buy quotes crossed</text>
+          <text x="384" y="136" textAnchor="end" className="pv-t pv-val">1.0x</text>
+          <rect x="34" y="146" width="350" height="12" rx="6" className="pv-track" />
+          <rect x="34" y="146" width="70" height="12" rx="6" fill="#6d8bff" />
+        </svg>
+      );
+    case "personal-agent":
+      return (
+        <svg viewBox="0 0 420 200" fill="none" aria-hidden="true">
+          <rect x="16" y="18" width="388" height="164" rx="14" className="pv-box" />
+          <text x="34" y="46" className="pv-sub">ALWAYS-ON HOME LINUX TOPOLOGY</text>
+          <rect x="34" y="72" width="96" height="74" rx="10" className="pv-box" />
+          <text x="82" y="106" textAnchor="middle" className="pv-t">Mobile PWA</text>
+          <text x="82" y="124" textAnchor="middle" className="pv-sub">Phone control</text>
+          <path d="M134 109H158" className="pv-line pv-acc" />
+          <rect x="162" y="72" width="96" height="74" rx="10" className="pv-box pv-hi" />
+          <text x="210" y="106" textAnchor="middle" className="pv-t pv-val">Turn Relay</text>
+          <text x="210" y="124" textAnchor="middle" className="pv-sub">Disconnect-safe</text>
+          <path d="M262 109H286" className="pv-line pv-acc" />
+          <rect x="290" y="72" width="96" height="74" rx="10" className="pv-box" />
+          <text x="338" y="106" textAnchor="middle" className="pv-t">Linux Host</text>
+          <text x="338" y="124" textAnchor="middle" className="pv-sub">Codex + Skills</text>
+        </svg>
       );
     default:
       return null;
   }
+}
+
+export function ProjectVisual({ slug, title }) {
+  const preview = PROJECT_MEDIA[slug]?.cardPreview;
+  if (preview) {
+    return (
+      <div className={`card-preview${preview.lightBg ? " is-light" : ""}`}>
+        <img src={preview.src} alt={preview.alt || title || slug} loading="lazy" />
+      </div>
+    );
+  }
+  const svg = StudioCardSvg({ slug });
+  if (!svg) return null;
+  return <div className="card-preview is-svg">{svg}</div>;
 }

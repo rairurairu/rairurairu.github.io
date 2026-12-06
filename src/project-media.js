@@ -82,6 +82,7 @@ export const PROJECT_MEDIA = {
   "llm-optimization": {
     lenses: ["ml-opt", "ai-agents"],
     lab: "fyp",
+    cardPreview: { src: "/assets/img/fyp/solve-time.png", lightBg: true, alt: "FYP solve time comparison chart" },
     proofBadges: ["Interactive Benchmark Lab", "4 Evaluation Charts"],
     galleryMode: "grid",
     galleryLabel: "Benchmark figures · DeepSeek & MiniMax",
@@ -115,6 +116,7 @@ export const PROJECT_MEDIA = {
 
   "paper-trading": {
     lenses: ["quant", "ai-agents", "fullstack"],
+    cardPreview: { src: "/assets/img/ats/command.png", alt: "ATS Control and Research Terminal interface" },
     proofBadges: ["6 Live Terminal Views", "AWS Paper Execution"],
     galleryMode: "tabbed",
     galleryLabel: "ATS Control & Research Terminal · Live AWS Snapshots",
@@ -154,6 +156,7 @@ export const PROJECT_MEDIA = {
 
   "9upper-online": {
     lenses: ["product", "fullstack"],
+    cardPreview: { src: "/assets/img/nineupper/feature-graphic.png", alt: "9UPPER Online web and Google Play product" },
     proofBadges: ["Live Production Site", "5 Product Screens"],
     galleryMode: "tabbed",
     galleryLabel: "9UPPER Online · Live Web & Google Play Product",
@@ -195,6 +198,7 @@ export const PROJECT_MEDIA = {
   pairup: {
     lenses: ["ai-agents", "fullstack", "product"],
     lab: "pairup",
+    cardPreview: { src: "/assets/img/pairup/assistant-deal-dark.png", alt: "PairUp dark-mode agent deal confirmation interface" },
     proofBadges: ["Demo Video (YouTube)", "Live Rule Simulator", "4 Dark-Mode Screens", "Open Source + Devpost"],
     video: {
       youtubeId: "Q_CK5EL0stY",
@@ -238,6 +242,7 @@ export const PROJECT_MEDIA = {
   "barricade-rl": {
     lenses: ["ml-opt", "fullstack"],
     lab: "barricade",
+    cardPreview: { src: "/assets/img/barricade/gameplay-desktop.png", lightBg: true, alt: "Playable Barricade self-play AI browser board" },
     proofBadges: ["Playable Browser AI", "6 Evaluation Figures", "Deck PDF"],
     galleryMode: "grid",
     galleryLabel: "Self-play evaluation & architecture figures",
@@ -290,6 +295,7 @@ export const PROJECT_MEDIA = {
   "rockwool-strategy": {
     lenses: ["product", "quant"],
     lab: "rockwool",
+    cardPreview: { src: "/assets/img/rockwool/slide-01-exec-summary.png", alt: "ROCKWOOL commercial growth strategy executive summary slide" },
     proofBadges: ["7 Key Deck Slides", "Interactive Revenue Bridge", "Full 16-Slide PDF"],
     galleryMode: "tabbed",
     galleryLabel: "ROCKWOOL Danish Insulation · Submission Deck Highlights",
@@ -334,6 +340,7 @@ export const PROJECT_MEDIA = {
 
   "review-triage": {
     lenses: ["ml-opt", "product", "ai-agents"],
+    cardPreview: { src: "/assets/img/triage/budget-sweep-coverage.png", lightBg: true, alt: "0/1 knapsack sprint-budget coverage curve" },
     proofBadges: ["5 Optimization Charts", "Report + Slides PDF"],
     galleryMode: "grid",
     galleryLabel: "Knapsack budget sweep & theme prioritization charts",

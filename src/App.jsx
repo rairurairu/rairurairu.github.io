@@ -216,10 +216,10 @@ function Home() {
               {core.map((p, i) => (
                 <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
                   <TiltCard href={`/work/${p.slug}/`}>
+                    <ProjectVisual slug={p.slug} title={p.title} />
                     <span className="m">{p.meta}</span>
                     <span className="t">{p.title}</span>
                     <span className="s">{p.summary}</span>
-                    <ProjectVisual slug={p.slug} />
                     {PROJECT_MEDIA[p.slug]?.proofBadges && (
                       <div className="proof-pills">
                         {PROJECT_MEDIA[p.slug].proofBadges.map(b => <span key={b}>{b}</span>)}
@@ -248,6 +248,7 @@ function Home() {
               {additional.map((p, i) => (
                 <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
                   <TiltCard href={`/work/${p.slug}/`} className="card-compact">
+                    <ProjectVisual slug={p.slug} title={p.title} />
                     <span className="m">{p.meta}</span>
                     <span className="t">{p.title}</span>
                     <span className="s">{p.summary}</span>

@@ -381,3 +381,32 @@
 .hub-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
 .hub-stat { font: 600 14px/1 var(--mono); color: #fff; }
 .hub-foot .go { font-size: 13.5px; font-weight: 500; color: var(--acc-2); }
+
+/* Homepage Card Artifact Preview Frame */
+.card-preview {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #07070b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+.card-preview.is-light { background: #f8fafc; padding: 8px; }
+.card-preview.is-svg { background: rgba(255, 255, 255, 0.018); padding: 4px; }
+.card-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+  transition: transform .35s cubic-bezier(.16,1,.3,1);
+}
+.card-preview.is-light img { object-fit: contain; }
+.card:hover .card-preview img { transform: scale(1.025); }
+.card-preview svg { width: 100%; height: 100%; display: block; }
+.pv-big { fill: #fff; font-family: var(--mono); font-size: 24px; font-weight: 700; }
+.pv-amber { fill: #fcd34d; }
