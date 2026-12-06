@@ -183,7 +183,7 @@ function Home() {
                     <div className="featured-metrics">
                       <div className="fm-item">
                         <span className="n">
-                          <Count n={featured.stat.n} d={featured.stat.d} pre={featured.stat.pre} /><small>{featured.stat.u}</small>
+                          {featured.stat.text ? featured.stat.text : <><Count n={featured.stat.n} d={featured.stat.d} pre={featured.stat.pre} /><small>{featured.stat.u}</small></>}
                         </span>
                         <span className="l">{featured.stat.l}</span>
                       </div>

@@ -410,3 +410,107 @@
 .card-preview svg { width: 100%; height: 100%; display: block; }
 .pv-big { fill: #fff; font-family: var(--mono); font-size: 24px; font-weight: 700; }
 .pv-amber { fill: #fcd34d; }
+
+/* 7-Cluster Microinsurance Methodology Explorer */
+.flip-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+@media (max-width: 640px) {
+  .flip-strip { grid-template-columns: 1fr; }
+  .flip-arr { transform: rotate(90deg); justify-self: center; }
+}
+.flip-box {
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.flip-box.is-new {
+  border-color: rgba(165, 180, 255, 0.42);
+  background: rgba(109, 139, 255, 0.12);
+}
+.flip-box small { font: 500 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
+.flip-box.is-new small { color: var(--acc-2); }
+.flip-box strong { font-size: 15px; color: var(--ink); }
+.flip-arr { font: 700 18px/1 var(--mono); color: #fcd34d; }
+
+.cluster-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.cluster-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+  color: var(--muted);
+  font: 500 12.5px/1.2 var(--sans);
+  cursor: pointer;
+  transition: all .18s;
+}
+.cluster-pill span { font: 700 11px/1 var(--mono); color: var(--acc-2); }
+.cluster-pill:hover { color: var(--ink); border-color: var(--line-2); }
+.cluster-pill.is-active {
+  color: #fff;
+  background: rgba(109, 139, 255, 0.2);
+  border-color: rgba(165, 180, 255, 0.5);
+}
+
+.cluster-detail {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(9, 9, 11, 0.58);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.cluster-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.cluster-meta strong { font-size: 16.5px; color: #fff; }
+.cluster-meta span { font: 500 11.5px/1 var(--mono); color: var(--acc-2); }
+.cluster-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 680px) { .cluster-cols { grid-template-columns: 1fr; } }
+.cluster-cols > div {
+  padding: 14px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid var(--line);
+}
+.cluster-cols > div.is-solved {
+  background: rgba(16, 185, 129, 0.07);
+  border-color: rgba(52, 211, 153, 0.28);
+}
+.cluster-cols small { display: block; font: 600 10.5px/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--faint); margin-bottom: 6px; }
+.cluster-cols > div.is-solved small { color: #6ee7b7; }
+.cluster-cols p { margin: 0; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+.cluster-unlock { margin: 0; font-size: 13.5px; color: var(--ink); padding-top: 10px; border-top: 1px solid var(--line); }
+.cluster-unlock strong { color: #fcd34d; }
+
+.loop-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.loop-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 11.5px/1 var(--mono);
+  color: var(--muted);
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.02);
+}
+.loop-strip i { font-style: normal; color: var(--acc-2); font-weight: 700; }

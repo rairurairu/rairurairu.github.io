@@ -13,7 +13,7 @@ export const PROJECT_MEDIA = {
   microinsurance: {
     lenses: ["ai-agents", "fullstack", "quant", "product"],
     lab: "microinsurance",
-    proofBadges: ["2 Demo Videos", "7 Interface Screens", "Winner Certificate PDF"],
+    proofBadges: ["7-Cluster Methodology Lab", "2 Demo Videos", "7 Interface Screens", "Winner Certificate PDF"],
     video: {
       videos: [
         {

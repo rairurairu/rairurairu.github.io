@@ -1,6 +1,71 @@
 import { useState } from "react";
 
+const CLUSTERS = [
+  {
+    id: "A",
+    name: "Trust & image",
+    stakeholders: "Insurer · Customer",
+    pain: "People distrust fine print and denied claims, and fear opaque AI decisions.",
+    solution: "Users set their own monthly budget (zero upsell fear), automatic trigger payouts prove claims pay, and AI can only approve or refer to a human, never decline.",
+    unlock: "Rebuilds insurance trust by architecture rather than marketing.",
+  },
+  {
+    id: "B",
+    name: "Fit & flexibility",
+    stakeholders: "Insurer · Customer",
+    pain: "Rigid annual policies ignore everyday risks and fail to adapt as life changes month to month.",
+    solution: "A deterministic cover optimizer splits the chosen budget across a modular micro-cover catalog and rebalances monthly as upcoming plans shift, explained in one plain sentence per cover.",
+    unlock: "Turns static annual policies into adaptive, subscription-style protection.",
+  },
+  {
+    id: "C",
+    name: "Affordability & access",
+    stakeholders: "Insurer · Partner · Customer",
+    pain: "Gig workers, students, part-timers, and irregular-income households are too costly to reach via agents and cannot commit to annual premiums.",
+    solution: "Fixed monthly tiers with no annual lock-in, embedded directly inside everyday partner apps at the moment of need.",
+    unlock: "Unlocks a massive underinsured population profitably at scale.",
+  },
+  {
+    id: "D",
+    name: "Reactive to preventive",
+    stakeholders: "Insurer · Customer",
+    pain: "Traditional insurers only show up after a loss with no lever to lower loss frequency.",
+    solution: "AI writes a tailored monthly prevention mission for each customer's upcoming plans, verifies photo proof, and raises their Protection Score.",
+    unlock: "Delivers prevention-as-a-service at the scale of one person.",
+  },
+  {
+    id: "E",
+    name: "Claims friction & cost",
+    stakeholders: "Insurer · Customer",
+    pain: "Manual claims handling costs more than small claims pay, leaving everyday losses uninsurable.",
+    solution: "External-data triggers (weather, transit, event notices) settle payouts automatically with zero paperwork, while AI assesses small photo claims in minutes under human audit.",
+    unlock: "Drops handling cost near zero so small everyday risks become viable.",
+  },
+  {
+    id: "F",
+    name: "Engagement & value",
+    stakeholders: "Insurer · Customer",
+    pain: "1 to 2 touchpoints a year create 'paying for nothing' churn and leave insurers blind between renewals.",
+    solution: "Monthly missions, streaks, and rewards deliver value even in claim-free months, generating 12 touchpoints a year and a compounding behavioral data loop.",
+    unlock: "Replaces annual renewal churn with continuous retention and pricing intelligence.",
+  },
+  {
+    id: "G",
+    name: "Partner ecosystem",
+    stakeholders: "Partner · Insurer",
+    pain: "Partners lose perishable spare capacity, face high acquisition costs, and lack insurance licences.",
+    solution: "Idle partner capacity funds high-perceived-value prevention rewards that drive incremental paying visits, while the insurer supplies underwriting and aggregated insights.",
+    unlock: "Aligns insurer, partner, and customer so rewards generate profit instead of cost.",
+  },
+];
+
+const LOOP_STAGES = ["Understand", "Protect", "Prevent", "Verify", "Reward", "Recover", "Learn"];
+
 export function MicroinsuranceBenchmarks() {
+  const [tab, setTab] = useState("clusters");
+  const [cid, setCid] = useState("C");
+  const active = CLUSTERS.find(c => c.id === cid) || CLUSTERS[0];
+
   const rows = [
     {
       label: "Automatic parametric payouts (1M policies)",
@@ -25,29 +90,92 @@ export function MicroinsuranceBenchmarks() {
       note: "1.68x target throughput · idempotent postings",
     },
   ];
+
   return (
     <div className="lab-card">
       <div className="lab-head">
-        <span className="lab-kicker">Measured system benchmarks</span>
-        <strong>Deterministic core latency &amp; throughput</strong>
+        <div>
+          <span className="lab-kicker">Core methodology &amp; market architecture</span>
+          <strong>Seven problem clusters solved by one monthly loop</strong>
+        </div>
+        <div className="lab-pills" role="tablist">
+          <button type="button" role="tab" aria-selected={tab === "clusters"} className={`lab-pill${tab === "clusters" ? " is-active" : ""}`} onClick={() => setTab("clusters")}>7 Problem Clusters</button>
+          <button type="button" role="tab" aria-selected={tab === "bench"} className={`lab-pill${tab === "bench" ? " is-active" : ""}`} onClick={() => setTab("bench")}>Engine Benchmarks</button>
+        </div>
       </div>
-      <div className="bench-list">
-        {rows.map(r => (
-          <div className="bench-row" key={r.label}>
-            <div className="bench-top">
-              <span className="bench-name">{r.label}</span>
-              <span className="bench-nums">
-                <strong>{r.measured}</strong>
-                <small>{r.target}</small>
-              </span>
+
+      {tab === "clusters" ? (
+        <>
+          <div className="flip-strip">
+            <div className="flip-box">
+              <small>Traditional insurance</small>
+              <strong>Pick a cover → get a price</strong>
             </div>
-            <div className="bench-track">
-              <div className={`bench-fill${r.isHigherBetter ? " is-emerald" : ""}`} style={{ width: `${r.pct}%` }} />
+            <span className="flip-arr" aria-hidden="true">⇄</span>
+            <div className="flip-box is-new">
+              <small>Budget-first methodology</small>
+              <strong>Pick your price → AI builds the protection</strong>
             </div>
-            <span className="bench-note">{r.note}</span>
           </div>
-        ))}
-      </div>
+
+          <div className="cluster-tabs" role="tablist" aria-label="Seven problem clusters">
+            {CLUSTERS.map(c => (
+              <button
+                key={c.id}
+                type="button"
+                role="tab"
+                aria-selected={c.id === cid}
+                className={`cluster-pill${c.id === cid ? " is-active" : ""}`}
+                onClick={() => setCid(c.id)}
+              >
+                <span>{c.id}</span>{c.name}
+              </button>
+            ))}
+          </div>
+
+          <div className="cluster-detail">
+            <div className="cluster-meta">
+              <strong>Cluster {active.id}: {active.name}</strong>
+              <span>{active.stakeholders}</span>
+            </div>
+            <div className="cluster-cols">
+              <div>
+                <small>Industry pain point</small>
+                <p>{active.pain}</p>
+              </div>
+              <div className="is-solved">
+                <small>How the methodology solves it</small>
+                <p>{active.solution}</p>
+              </div>
+            </div>
+            <p className="cluster-unlock"><strong>Market unlock:</strong> {active.unlock}</p>
+          </div>
+
+          <div className="loop-strip" aria-label="Seven-stage monthly loop">
+            {LOOP_STAGES.map((s, i) => (
+              <span key={s}><i>{i + 1}</i>{s}</span>
+            ))}
+          </div>
+        </>
+      ) : (
+        <div className="bench-list">
+          {rows.map(r => (
+            <div className="bench-row" key={r.label}>
+              <div className="bench-top">
+                <span className="bench-name">{r.label}</span>
+                <span className="bench-nums">
+                  <strong>{r.measured}</strong>
+                  <small>{r.target}</small>
+                </span>
+              </div>
+              <div className="bench-track">
+                <div className={`bench-fill${r.isHigherBetter ? " is-emerald" : ""}`} style={{ width: `${r.pct}%` }} />
+              </div>
+              <span className="bench-note">{r.note}</span>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -23,7 +23,7 @@ export const PERSON = {
 };
 
 export const HERO_SNAPSHOT = [
-  { val: "1M / 1.6s", label: "Microinsurance payout engine", sub: "HK AI Summit track winner (200+)" },
+  { val: "7 Clusters", label: "Budget-first AI insurance method", sub: "HK AI Summit track winner (200+)" },
   { val: "Within 1%", label: "Hybrid LLM + solver routing", sub: "100% feasible across FYP trials" },
   { val: "2.9 avg pos", label: "SEO, AEO & GEO distribution", sub: "500+ daily visitors · AI citations" },
 ];
@@ -75,7 +75,7 @@ export const AWARD = {
   organizers: "Co-hosted by HKUST MBA, HKUST Entrepreneurship Center, and Netherlands AI societies",
   meta: "Oct 2026 · Track sponsored by bolttech",
   participants: 200,
-  role: "Invented a budget-first AI insurance model solving structural unit-economics pain points across insurers, partners, and customers, then built the complete Rust, TypeScript, and Python platform.",
+  role: "Originated a budget-first AI insurance methodology solving seven structural problem clusters across insurers, partners, and customers to unlock massive underinsured markets, then built the complete Rust, TypeScript, and Python platform.",
   href: "/work/microinsurance/",
   certPdf: CERT_PDF,
   certImg: CERT_IMG,
@@ -166,54 +166,54 @@ export const PROJECTS = [
     slug: "microinsurance",
     tier: "featured",
     title: "Budget-Based Microinsurance",
-    meta: "Oct 2026 · AI-native insurance platform",
-    summary: "Budget-first AI insurance model winning the Hong Kong AI Summit track (200+ participants), followed by the full Rust, TypeScript, and Python platform.",
-    stat: { n: 1.6, d: 1, u: "s", pre: "1M in ", l: "automatic payouts settled against a 5-second target" },
+    meta: "Oct 2026 · AI-native insurance methodology & platform",
+    summary: "Originated a budget-first insurance methodology ('pick your price, AI builds the cover') that solves seven structural problem clusters together and unlocks massive underinsured markets, winning the Hong Kong AI Summit track (200+ participants).",
+    stat: { text: "7 Clusters", l: "insurer, partner, and customer pain clusters solved by one monthly loop" },
     courses: ["STOCH", "PRESC"],
     tech: ["Rust", "TypeScript", "Python", "Claude"],
-    desc: "Budget-first AI-native insurance platform solving structural unit-economics pain points for insurers, partners, and customers. Won the Hong Kong AI Summit insurance track (200+ participants) and settles 1M automatic payouts in 1.6s.",
+    desc: "Budget-first AI-native insurance methodology solving seven structural problem clusters across insurers, partners, and customers to unlock massive underinsured markets. Won the Hong Kong AI Summit insurance track (200+ participants) and settles 1M automatic payouts in 1.6s.",
     facts: [
-      ["Role", "Product owner and architect"],
+      ["Role", "Methodology originator, product owner & architect"],
       ["Built with", "Rust, TypeScript, Python, Claude"],
       ["Award", "Winner, “Reinventing Insurance for an AI-native World” track (sponsored by bolttech)"],
       ["Certificate", ["HKUST MBA Winner Certificate (PDF)", CERT_PDF]],
       ["Concept video", ["Hong Kong AI Summit Hackathon Video (YouTube)", "https://youtu.be/kmr-sPA128E"]],
     ],
     stats: [
+      { text: "7 Clusters", l: "industry pain clusters resolved together across insurers, partners, and customers" },
       { text: "Winner", l: "Hong Kong AI Summit insurance track, 200+ participants" },
       { n: 1.6, d: 1, u: "s", l: "to settle automatic payouts for 1M policies (vs. 5s target)" },
-      { n: 33, d: 0, u: "s", l: "to recompute monthly cover for 1M customers (vs. 60s target)" },
     ],
     sections: [
       {
-        h: "The problem",
+        h: "The methodology & market unlock",
         p: [
-          "Small insurance policies lose money because per-customer underwriting, service, and claims handling cost more than the premium. Customers who need flexible, affordable protection most are the ones traditional insurers cannot serve profitably.",
-          "The budget-first model maps structural pain points across insurers, commercial partners, and customers, turning fixed monthly budgets into personalized, automated cover.",
+          "Traditional insurance forces buyers to pick a rigid annual product and accept its price. That structure locks out massive underinsured markets: gig workers, students, part-timers, travelers, concert-goers, and irregular-income households who distrust fine print, cannot commit to annual contracts, and cost too much to acquire via agents.",
+          "Instead of pitching a single niche product, I mapped structural pain points across insurers, commercial partners, and customers into seven problem clusters and designed one AI-subscription methodology ('pick your price, AI builds the protection') running as a seven-stage monthly loop: Understand, Protect, Prevent, Verify, Reward, Recover, and Learn.",
         ],
       },
       {
-        h: "The pain points it answers",
+        h: "How one architecture unlocks all three sides",
         list: [
           [
-            "For insurers",
-            "Traditional distribution cannot profitably reach young, low-income, and gig workers, and touchpoints happen once or twice a year. Embedded monthly cover keeps continuous engagement and lowers loss frequency through personalized prevention tasks.",
+            "Unlocking huge underinsured markets",
+            "Fixed monthly budget tiers with zero annual lock-in embed directly inside apps people already use, turning overlooked everyday risks (weather-disrupted shifts, transit delays, event cancellations, device damage) into profitable, scalable volume.",
           ],
           [
-            "For partners",
-            "Unsold spare capacity converts into customer prevention rewards that drive repeat foot traffic, while partners offer protection under the insurer's licence.",
+            "Turning reactive policies into 12-touchpoint prevention loops",
+            "Before modern LLMs, per-customer personalization, plain-language explanations, photo-verified prevention missions, and instant micro-claims were uneconomic on small premiums. AI drops per-customer personalization cost near zero while keeping customers engaged every month, even without claims.",
           ],
           [
-            "For customers",
-            "Replaces annual premiums, dense fine print, and slow claims with month-to-month pricing, plain-sentence cover summaries, and automatic event-triggered payouts.",
+            "Partner-funded reward economics",
+            "Commercial partners convert perishable spare capacity (empty seats, idle inventory, off-peak services) into high-perceived-value prevention rewards that drive incremental paying visits under the insurer's licence, aligning incentives across all three sides.",
           ],
         ],
       },
       {
         h: "The product",
         p: [
-          "Customers select a fixed monthly price, and AI assembles a personalized mix of cover and recomputes it monthly as needs shift.",
-          "Prevention is built into the loop: AI assigns a tailored monthly prevention task, verifies submitted photo proof, and unlocks partner-funded rewards.",
+          "Customers select a fixed monthly price, and a deterministic cover optimizer assembles a personalized mix of cover and recomputes it monthly as upcoming plans shift.",
+          "Prevention is built into the loop: AI assigns a tailored monthly prevention mission, verifies submitted photo proof, and unlocks partner-funded rewards.",
         ],
         shots: true,
       },
