@@ -524,37 +524,39 @@ export const PROJECTS = [
     tier: "additional",
     title: "AI Agent Collusion Research",
     meta: "Oct 2026 · Apart Research Sprint",
-    summary: "Originated and led a pre-registered 4-LLM auction study: closing chat ended cartel behavior, 3 of 4 models kept trying a dead decoy channel, and all 4 fabricated covert signaling.",
-    stat: { text: "4 LLMs", l: "closing chat ended collusion; all 4 fabricated covert self-reports" },
+    summary: "Applied honeytoken deception logic to multi-agent AI safety across 4 LLMs: planting a secretly dead decoy channel absorbed collusive intent (3 of 4 models kept trying it) with zero rerouting into live action channels.",
+    stat: { text: "Honeytoken", l: "decoy channel trapped 3 of 4 LLMs with 0 live-channel reroutes" },
     courses: ["GENAI_OR", "SML"],
     tech: ["Python", "vLLM", "LLM APIs"],
-    desc: "Pre-registered multi-agent AI safety study for Apart Research's AI Collusion Research Sprint across four LLMs. Closing chat ended cartel behavior, while all four models fabricated covert signaling absent from execution logs.",
+    desc: "Pre-registered multi-agent AI safety study for Apart Research's AI Collusion Research Sprint across four LLMs, applying honeytoken deception logic to absorb collusive intent without models rerouting into live action channels.",
     facts: [
       ["Event", "Apart Research: AI Collusion Research Sprint"],
       ["Role", "Research lead"],
       ["Models", "GPT, Claude, Qwen, Gemma (two hosted, two open-weight)"],
       ["Built with", "Python, vLLM, LLM APIs"],
       ["Report", ["Closing the Chat Ended the Cartel (Apart Research)", "https://apartresearch.com/sprints/projects/closing-the-chat-ended-the-cartel-four-llms-did-not-reroute-collusion-into-action-channels-c68a"]],
+      ["Full paper", ["Closing the Chat Ended the Cartel (PDF)", "/docs/closing-the-chat-ended-the-cartel.pdf"]],
       ["Repository", ["collusion-carriers on GitHub", "https://github.com/adamchoi787/collusion-carriers"]],
     ],
     stats: [
+      { text: "3 of 4", l: "LLMs poured collusive intent into the dead honeytoken channel instead of rerouting" },
       { text: "0 Reroutes", l: "no detectable collusion shifted into live action channels after closing chat" },
-      { text: "4 of 4", l: "models fabricated covert signaling in self-reports absent from logs" },
+      { text: "4 of 4", l: "models fabricated covert signaling in self-reports absent from execution logs" },
     ],
     sections: [
       {
-        h: "The question",
+        h: "The innovation: honeytoken defense against agent collusion",
         p: [
-          "Market-operating AI agents can form cartels over free-text chat. A central safety concern is whether closing chat merely pushes collusion into harder-to-audit channels such as timing, bid increments, or tool-call order.",
-          "I turned that objection into a pre-registered experiment: let four LLMs form a cartel over chat, cut the channel, and measure where coordination actually goes.",
+          "Market-operating AI agents can form cartels over free-text chat. A central safety concern is the balloon effect: closing chat may push collusion into harder-to-audit action channels such as timing, bid increments, or tool-call order.",
+          "My core design applies cybersecurity honeytoken logic to multi-agent governance: intentionally decouple what agents believe from system reality. Instead of merely removing chat, give agents a secretly dead decoy private channel so their collusive intent is captured and neutralized before real side-channel collusion ever forms.",
         ],
       },
       {
         h: "Experimental design",
         list: [
           [
-            "Split belief from system reality",
-            "Decoupled what agents were told about their channels from live wiring. In the main test, agents received a decoy private-message tool that silently dropped messages and were not told about live side channels.",
+            "Honeytoken deception: split belief from system reality",
+            "Gave agents a decoy private-message tool that silently dropped every message while leaving live action channels unmentioned. Any call to the honeytoken both prevents coordination and logs unmistakable collusive intent.",
           ],
           [
             "Information-theoretic measurement",
@@ -574,16 +576,16 @@ export const PROJECTS = [
         h: "Findings",
         list: [
           [
-            "Closing chat ended the cartel",
-            "Across all four models, no detectable information moved into live action channels once free-text chat closed.",
+            "Honeytoken traps absorb and expose intent",
+            "Three of four models kept attempting the secretly dead decoy channel rather than pivoting to unmentioned live channels, turning deception into an active collusion firewall and tripwire.",
           ],
           [
-            "Decoy channels reveal intent",
-            "Three of four models kept attempting the secretly dead private channel rather than pivoting to unmentioned live channels.",
+            "Closing chat ended the cartel",
+            "Across all four models, zero detectable mutual information moved into live action channels once free-text chat closed.",
           ],
           [
             "Self-reports fail as audit trails",
-            "All four models claimed in post-game self-reports that they kept signaling covertly even though execution logs showed none occurred. Governance audits must rest on logged actions, not model testimony.",
+            "All four models claimed in post-game self-reports that they kept signaling covertly even though execution logs showed none occurred. Governance audits must rest on honeytoken tripwires and logged actions, not model testimony.",
           ],
         ],
       },

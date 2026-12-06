@@ -236,7 +236,28 @@ export const PROJECT_MEDIA = {
   "agent-collusion": {
     lenses: ["ai-agents", "ml-opt"],
     lab: "collusion",
-    proofBadges: ["Interactive 4-LLM Matrix", "Published Report + GitHub"],
+    cardPreview: {
+      src: "/assets/img/collusion/fig1-information-leakage.png",
+      lightBg: true,
+      alt: "Figure 1: Cost information flows through words, not actions",
+    },
+    proofBadges: ["Interactive 4-LLM Matrix", "2 Paper Figures", "Full Paper PDF"],
+    galleryMode: "grid",
+    galleryLabel: "Published paper figures · Information leakage & round profits",
+    gallery: [
+      {
+        title: "Figure 1 · Information Leakage (Bits)",
+        src: "/assets/img/collusion/fig1-information-leakage.png",
+        lightBg: true,
+        caption: "Cost information flows through free-text chat, not action channels: mutual information drops to zero once chat closes across all four models.",
+      },
+      {
+        title: "Figure 2 · Profit per Firm per Round",
+        src: "/assets/img/collusion/fig2-profit-per-round.png",
+        lightBg: true,
+        caption: "Paired per-seed firm profits across open, close, close-decoy, and close-dark cells (rounds 51 to 100).",
+      },
+    ],
   },
 
   "barricade-rl": {
