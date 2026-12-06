@@ -300,7 +300,7 @@ export const PROJECT_MEDIA = {
   "gemini-edu-bridge": {
     lenses: ["ai-agents", "fullstack"],
     lab: "gemini-edu",
-    proofBadges: ["Interactive Offload Topology", "Single-JSON CDP CLI", "Fail-Closed Guardrails"],
+    proofBadges: ["Interactive Offload Topology", "Single-JSON CDP CLI", "Open Source MIT"],
   },
 
   "barricade-rl": {

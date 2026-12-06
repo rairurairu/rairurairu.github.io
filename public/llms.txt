@@ -12,7 +12,7 @@
 - [PairUp](https://rairurairu.github.io/work/pairup/): Peer-to-peer agent marketplace built for Build, Ship, Shape: Amazon Developer Hackathon, deployed as an AWS MCP server (Amazon Bedrock) with open-source deterministic pricing (pairing-core) and rollback-gated nightly ranking.
 - [AI Agent Collusion Research](https://rairurairu.github.io/work/agent-collusion/): Pre-registered 4-LLM auction safety study for Apart Research Sprint; closing chat ended cartel behavior, 3 of 4 models kept trying a dead decoy channel, and all 4 fabricated covert signaling in self-reports absent from execution logs.
 - [All You Need Is Intention](https://rairurairu.github.io/work/all-you-need-is-intention/): Open-source coding-agent skill ([all-you-need-is-intention](https://github.com/rairurairu/all-you-need-is-intention), MIT) that captures exact user prompts and corrections verbatim in Git across 5 harnesses (Codex, Claude Code, OpenCode, Pi, Hermes Agent) at zero model-token cost so stronger future models bypass context pollution and legacy AI tech debt when repairing, refactoring, or rebuilding repos.
-- [Gemini EDU Bridge](https://rairurairu.github.io/work/gemini-edu-bridge/): Portable Node.js and Playwright CDP agent skill bridging browser-only institutional Gemini Enterprise EDU subscriptions into coding agents (Codex, Claude Code, Antigravity) via a compact single-JSON CLI to offload Deep Research, multi-file Notebook analysis, and context compression under manual-auth and fail-closed secret guardrails.
+- [Gemini EDU Bridge](https://rairurairu.github.io/work/gemini-edu-bridge/): Open-source Node.js and Playwright CDP agent skill ([gemini-edu-agent-skill](https://github.com/rairurairu/gemini-edu-agent-skill), MIT) bridging browser-only institutional Gemini Enterprise EDU subscriptions into coding agents (Codex, Claude Code, Antigravity) via a compact single-JSON CLI to offload Deep Research, multi-file Notebook analysis, and context compression under manual-auth and fail-closed secret guardrails.
 
 ## Proof & links
 
@@ -21,5 +21,6 @@
 - [ATS Quant Kit Report (PDF)](https://rairurairu.github.io/docs/ats-quant-kit-report.pdf)
 - [ATS Quant Kit (GitHub)](https://github.com/rairurairu/ats-quant-kit)
 - [All You Need Is Intention (GitHub)](https://github.com/rairurairu/all-you-need-is-intention)
+- [Gemini EDU Bridge (GitHub)](https://github.com/rairurairu/gemini-edu-agent-skill)
 - [GitHub](https://github.com/rairurairu)
 - [9UPPER Online](https://9upper-online.com)
