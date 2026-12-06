@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up a Classic Barricade game against the Self-Play RL research champion.">
+  <meta name="theme-color" content="#EEF3F9">
+  <title>Barricade · Game setup</title>
+  <style>:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #15243B;
+  background: #EEF3F9;
+  --blue: #16489B;
+  --red: #A32C21;
+  --muted: #455970;
+  --line: #B8C8DB;
+  --wall: #131F32;
+  --gold: #FFD66B;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.wordmark {
+  font: 700 1.55rem/1 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.wordmark span { color: var(--blue); }
+.setup-page {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: 1rem;
+}
+.setup {
+  width: min(100%, 27rem);
+  padding: clamp(1.4rem, 6vw, 2.8rem);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--blue);
+  border-radius: .8rem;
+  background: #FFF;
+}
+.setup h1 {
+  margin: 1.4rem 0 .55rem;
+  font: 700 clamp(1.9rem, 6.7vw, 2.45rem)/1.09 Georgia, serif;
+  letter-spacing: -.04em;
+}
+.intro, .demo-caption { color: var(--muted); }
+.intro { margin: 0; line-height: 1.55; }
+.seat-options { display: grid; gap: .65rem; margin-top: 1.4rem; }
+.seat {
+  display: grid;
+  gap: .23rem;
+  min-height: 4rem;
+  padding: .75rem .85rem;
+  border: 1px solid #9BAFC6;
+  border-radius: .45rem;
+  text-decoration: none;
+}
+.seat span { font-size: .9rem; }
+.seat-first { background: var(--blue); border-color: var(--blue); color: #FFF; }
+.seat:hover { background: #E3EEFF; }
+.seat-first:hover { background: #133A80; }
+.demo-caption { margin: 1.45rem 0 0; font-size: .8rem; }
+
+.match-page {
+  width: min(100%, 39rem);
+  margin: auto;
+  padding: .75rem clamp(.6rem, 3.3vw, 1.1rem) max(.65rem, env(safe-area-inset-bottom));
+}
+.match-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 .55rem;
+}
+.back {
+  display: inline-grid;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: .92rem;
+  color: #153C80;
+  text-underline-offset: .22em;
+}
+.players {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .55rem;
+}
+.player {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-width: 0;
+  padding: .5rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: .38rem;
+  background: #FFF;
+  font-size: .91rem;
+  font-weight: 680;
+}
+.pawn-key { width: .74rem; height: .74rem; flex: none; }
+.human-key { border-radius: 50%; background: var(--blue); }
+.ai-key { border-radius: 1px; transform: rotate(45deg); background: var(--red); }
+.wall-count {
+  margin-left: auto;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: .86rem;
+  font-weight: 500;
+}
+.status {
+  margin: .5rem 0;
+  min-height: 1.45rem;
+  color: #153C80;
+  font-weight: 700;
+  font-size: .97rem;
+}
+.status.error { color: #822016; }
+.board-wrap {
+  border: 4px solid #182946;
+  border-radius: .55rem;
+  background: #182946;
+  overflow: clip;
+}
+.goal {
+  display: block;
+  padding: .27rem .55rem .36rem;
+  color: #FFF;
+  font-size: .78rem;
+  font-weight: 720;
+  text-align: center;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  background: #687B92;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+canvas:focus-visible { outline: 3px solid #194A9E; outline-offset: -3px; }
+.wall-dock {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .55rem;
+  margin-top: .55rem;
+}
+.wall-dock button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 3.15rem;
+  padding: .2rem .3rem;
+  background: #FFF;
+  color: #15243B;
+  border: 1px solid #9BAFC6;
+  border-radius: .4rem;
+  font-size: .87rem;
+  font-weight: 690;
+  text-align: left;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.wall-dock button:active { cursor: grabbing; }
+.wall-dock button:disabled { opacity: .55; cursor: default; }
+.wall-model {
+  display: block;
+  flex: none;
+  width: 1.52rem;
+  height: .48rem;
+  border: 1.5px solid var(--gold);
+  border-radius: .16rem;
+  background: var(--wall);
+}
+.wall-model.vertical { width: .48rem; height: 1.52rem; }
+.wall-model.wall-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 2.75rem;
+  height: .60rem;
+  z-index: 5;
+  opacity: .85;
+  pointer-events: none;
+}
+.wall-model.wall-ghost.vertical { width: .60rem; height: 2.75rem; }
+.wall-help { margin: .45rem 0 0; color: var(--muted); font-size: .87rem; text-align: center; }
+.replay {
+  display: block;
+  margin: .75rem auto 0;
+  padding: .5rem 1rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: .4rem;
+  background: var(--blue);
+  color: #FFF;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (max-width: 340px) {
+  .wall-dock button { font-size: .8rem; gap: .35rem; }
+}
+</style>
+</head>
+<body>
+  <main class="setup-page">
+    <section class="setup" aria-labelledby="setup-title">
+      <div class="wordmark">Barri<span>cade</span></div>
+      <h1 id="setup-title">Play against the AI</h1>
+      <p class="intro">Race to the far edge. Tap a highlighted square to move, or drag a wall onto the board to block a route.</p>
+      <nav class="seat-options" aria-label="Starting seat">
+        <a class="seat seat-first" id="first" href="./play/index.html?seat=first">
+          <strong>Play first</strong><span>You make the opening move.</span>
+        </a>
+        <a class="seat" id="second" href="./play/index.html?seat=second">
+          <strong>Play second</strong><span>The AI makes the opening move.</span>
+        </a>
+      </nav>
+      <p class="demo-caption">Classic research demo · Self-Play RL</p>
+    </section>
+  </main>
+</body>
+</html>
+

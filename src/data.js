@@ -1,5 +1,6 @@
 // Single source of truth for portfolio content, synced with D:\cvbuilding\profile\candidate.yaml
 // and D:\cvbuilding\profile\components.yaml. Numbers trace to D:\cvbuilding\evidence\.
+import { EXTRA_PROJECTS } from "./projects-extra.js";
 
 export const SITE = "https://rairurairu.github.io";
 export const CV = "/cv/TSANG_Cheuk_Nam_CV.pdf";
@@ -590,6 +591,7 @@ export const PROJECTS = [
       },
     ],
   },
+  ...EXTRA_PROJECTS,
 ];
 
 export const PAGES = [
@@ -598,6 +600,12 @@ export const PAGES = [
     path: "/",
     title: "Tony Tsang (TSANG Cheuk Nam) · Industrial Engineering & Engineering Management + AI · HKUST",
     desc: "Final-year HKUST Industrial Engineering & Engineering Management + AI student. Hong Kong AI Summit track winner (200+ participants). Projects in AI systems, optimization, LLM evaluation, and SEO/AEO/GEO. Graduating Dec 2026; available immediately.",
+  },
+  {
+    id: "interview",
+    path: "/interview/",
+    title: "Live Demos & Interview Deck · Tony Tsang",
+    desc: "Interactive interview hub for Tony Tsang (TSANG Cheuk Nam): filter 12 projects by role lens and jump directly into live demos, product videos, terminal captures, interactive simulators, and decks.",
   },
   ...PROJECTS.map(p => ({
     id: p.slug,

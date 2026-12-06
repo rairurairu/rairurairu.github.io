@@ -1,6 +1,10 @@
 import { motion } from "motion/react";
 import { Reveal, BlurWords, Count, Bars, Magnetic, TiltCard, Spotlight, ScrollProgress, useHideOnScroll } from "./components/motion.jsx";
 import { ProjectVisual } from "./components/visuals.jsx";
+import { MediaGallery, VideoDeck } from "./components/MediaDeck.jsx";
+import { LabRenderer } from "./components/LabRenderer.jsx";
+import { InterviewDeck } from "./components/InterviewDeck.jsx";
+import { PROJECT_MEDIA } from "./project-media.js";
 import {
   PERSON, HERO_SNAPSHOT, PROJECTS, MORE, AWARD, ROLES,
   SKILLS, LANGUAGES, COURSES, COURSEWORK_GROUPS,
@@ -15,6 +19,7 @@ function Nav() {
         <a href="/" className="brand">Tony Tsang</a>
         <nav aria-label="Main">
           <a className="hide-sm" href="/#projects">Projects</a>
+          <a className="nav-deck" href="/interview/">Interview Deck</a>
           <a className="hide-sm" href="/#awards">Awards</a>
           <a className="hide-sm" href="/#about">About</a>
           <a className="hide-sm" href="/#skills">Skills</a>
@@ -78,8 +83,8 @@ function Home() {
             <Reveal className="deg" delay={0.28} y={10}>{PERSON.degree}</Reveal>
             <Reveal as="p" className="lede" delay={0.38} y={10}>{PERSON.lede}</Reveal>
             <Reveal className="acts" delay={0.48} y={10} blur={false}>
-              <Magnetic href={CV} className="btn-solid">Download CV <span aria-hidden="true">↓</span></Magnetic>
-              <a className="btn-ghost" href="#projects">Selected projects</a>
+              <Magnetic href="/interview/" className="btn-solid">Interview Deck <span aria-hidden="true">→</span></Magnetic>
+              <a className="btn-ghost" href={CV}>Download CV ↓</a>
               <a className="btn-ghost hide-xs" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
             </Reveal>
           </div>
@@ -175,7 +180,7 @@ function Home() {
           ))}
         </div>
 
-        <Reveal as="h3" className="sub-heading">Additional engineering &amp; safety research</Reveal>
+        <Reveal as="h3" className="sub-heading">Engineering, quant, strategy &amp; safety research</Reveal>
         <div className="cards add-cards">
           {additional.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
@@ -183,6 +188,11 @@ function Home() {
                 <span className="m">{p.meta}</span>
                 <span className="t">{p.title}</span>
                 <span className="s">{p.summary}</span>
+                {PROJECT_MEDIA[p.slug]?.proofBadges && (
+                  <div className="proof-pills">
+                    {PROJECT_MEDIA[p.slug].proofBadges.map(b => <span key={b}>{b}</span>)}
+                  </div>
+                )}
                 {p.stat && (
                   <div className="compact-metric">
                     <strong>{p.stat.text}</strong>
@@ -308,19 +318,29 @@ function Case({ slug }) {
   const i = PROJECTS.findIndex(p => p.slug === slug);
   const p = PROJECTS[i];
   const prev = PROJECTS[i - 1], next = PROJECTS[i + 1];
+  const media = PROJECT_MEDIA[slug] || {};
   return (
     <article className="wrap case">
-      <Reveal as="p" className="crumb" blur={false} y={6}><a href="/#projects">← All projects</a></Reveal>
+      <Reveal as="p" className="crumb" blur={false} y={6}>
+        <a href="/#projects">← All projects</a>
+        {" · "}
+        <a href="/interview/">Interview Deck</a>
+      </Reveal>
       <Reveal as="p" className="kicker" y={8}>{p.meta}</Reveal>
       <BlurWords text={p.title} as="h1" delay={0.05} />
       <Reveal as="p" className="lede" delay={0.25}>{p.summary}</Reveal>
+      {media.proofBadges && (
+        <div className="proof-pills case-pills">
+          {media.proofBadges.map(b => <span key={b}>{b}</span>)}
+        </div>
+      )}
       <Reveal className="facts" delay={0.35} blur={false}>
         {p.facts.map(([k, v]) => (
           <div key={k}>
             <dt>{k}</dt>
             <dd>
               {Array.isArray(v)
-                ? <a href={v[1]} target={v[1].startsWith("http") || v[1].endsWith(".pdf") ? "_blank" : undefined} rel="noreferrer">{v[0]}</a>
+                ? <a href={v[1]} target={v[1].startsWith("http") || v[1].endsWith(".pdf") || v[1].startsWith("/demos/") ? "_blank" : undefined} rel="noreferrer">{v[0]}</a>
                 : v}
             </dd>
           </div>
@@ -338,6 +358,24 @@ function Case({ slug }) {
             </Reveal>
           ))}
         </div>
+      )}
+
+      {media.video && (
+        <section id="demo" className="chapter visual-chapter">
+          <VideoDeck {...media.video} />
+        </section>
+      )}
+
+      {media.lab && (
+        <section className="chapter visual-chapter">
+          <LabRenderer kind={media.lab} />
+        </section>
+      )}
+
+      {media.gallery && (
+        <section className="chapter visual-chapter">
+          <MediaGallery items={media.gallery} mode={media.galleryMode} label={media.galleryLabel} />
+        </section>
       )}
 
       {p.sections.map(sec => (
@@ -396,6 +434,10 @@ function NotFound() {
 }
 
 export default function App({ id }) {
-  const page = id === "home" ? <Home /> : id === "404" ? <NotFound /> : <Case slug={id} />;
+  const page =
+    id === "home" ? <Home /> :
+    id === "interview" ? <InterviewDeck /> :
+    id === "404" ? <NotFound /> :
+    <Case slug={id} />;
   return <Shell>{page}</Shell>;
 }

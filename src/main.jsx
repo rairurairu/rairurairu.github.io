@@ -2,9 +2,11 @@ import { hydrateRoot, createRoot } from "react-dom/client";
 import App from "./App.jsx";
 import { PAGES } from "./data.js";
 import "./styles.css";
+import "./showcase.css";
 
 // Pre-rendered pages carry their id; the dev server falls back to the URL.
 const fromPath = () => {
+  if (location.pathname.startsWith("/interview")) return "interview";
   const m = location.pathname.match(/^\/work\/([^/]+)/);
   return m ? m[1] : "home";
 };
