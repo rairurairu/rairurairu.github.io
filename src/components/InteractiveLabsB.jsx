@@ -298,3 +298,111 @@ export function AtsAblationLab() {
     </div>
   );
 }
+
+export function IntentionWorkflowLab() {
+  const [mode, setMode] = useState("intention");
+  const isIntention = mode === "intention";
+
+  const steps = isIntention
+    ? [
+        ["01", "Zero-token local Git capture", "Polls Codex, Claude Code, OpenCode, Pi, and Hermes Agent session stores verbatim into .intention/prompts/ without storing old assistant replies."],
+        ["02", "Independent requirement recovery", "A stronger future model reads the user's exact prompts and corrections in order, labeling explicit vs. inferred requirements with cited prompt IDs."],
+        ["03", "Observable acceptance checks first", "Derives concrete pass/fail checks from original user intent before inspecting legacy code or generated docs."],
+        ["04", "Clean keep / repair / refactor / rebuild", "Tests current behavior against those checks and supports isolated rebuild checkouts when a stronger model justifies replacing legacy AI code."],
+      ]
+    : [
+        ["01", "Earlier weaker model writes code & docs", "Initial coding agents ship workarounds, verbose PRDs, and stale repo instructions tailored to yesterday's model limits."],
+        ["02", "Context pollution accumulates in Git", "Generated architecture docs and patch layers obscure what the user actually wanted versus what an older model patched around."],
+        ["03", "Stronger future models get anchored", "When a newer agent reads polluted docs and legacy code first, it preserves outdated compromises instead of finding a simpler direct solution."],
+        ["04", "Expensive manual re-explanation", "Without verbatim original prompts, the developer has to re-explain core intent from scratch to unlock newer model capability."],
+      ];
+
+  return (
+    <div className="lab-card">
+      <div className="lab-head">
+        <div>
+          <span className="lab-kicker">Interactive workflow comparison · Context pollution vs. raw intent</span>
+          <strong>{isIntention ? "How verbatim prompt journals future-proof a repo" : "Why legacy AI artifacts become context pollution"}</strong>
+        </div>
+        <div className="lab-pills" role="tablist">
+          <button type="button" role="tab" aria-selected={isIntention} className={`lab-pill${isIntention ? " is-active" : ""}`} onClick={() => setMode("intention")}>With Intention Journal</button>
+          <button type="button" role="tab" aria-selected={!isIntention} className={`lab-pill${!isIntention ? " is-active" : ""}`} onClick={() => setMode("polluted")}>Default AI Repo</button>
+        </div>
+      </div>
+      <p className="lab-sub">
+        {isIntention
+          ? "Models keep getting better at understanding human intent. Preserving the exact user prompts lets stronger future agents verify or rebuild a project directly from uncorrupted requirements."
+          : "Code and generated docs from earlier weaker agents can turn into global technical debt, seeding context pollution into every future agent session."}
+      </p>
+      <div className="arch-flow">
+        {steps.map(([n, t, d]) => (
+          <div className="arch-step" key={n}>
+            <span className="taxon-idx">{n}</span>
+            <div><strong>{t}</strong><small>{d}</small></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function GeminiEduBridgeLab() {
+  const [view, setView] = useState("topology");
+  const isTopology = view === "topology";
+
+  const routingRows = [
+    { task: "Deep Research & cited synthesis", owner: "Gemini EDU (browser)", why: "Offloads high-token web research to EDU quota", ok: true },
+    { task: "Huge logs, specs, diffs & PDFs", owner: "Gemini Notebook", why: "Compresses multi-file context into compact JSON", ok: true },
+    { task: "Repo edits & local test suites", owner: "Primary coding agent", why: "Keeps code mutations and verification local", ok: true },
+    { task: "Secrets, .env, keys & credentials", owner: "Blocked fail-closed", why: "Rejected locally before browser submission", ok: false },
+  ];
+
+  return (
+    <div className="lab-card">
+      <div className="lab-head">
+        <div>
+          <span className="lab-kicker">Cross-subscription offloading · Browser-only EDU to local CLI</span>
+          <strong>{isTopology ? "Single-JSON Playwright CDP offload pipeline" : "Delegation boundaries & fail-closed security guards"}</strong>
+        </div>
+        <div className="lab-pills" role="tablist">
+          <button type="button" role="tab" aria-selected={isTopology} className={`lab-pill${isTopology ? " is-active" : ""}`} onClick={() => setView("topology")}>Offload Topology</button>
+          <button type="button" role="tab" aria-selected={!isTopology} className={`lab-pill${!isTopology ? " is-active" : ""}`} onClick={() => setView("routing")}>Routing &amp; Guardrails</button>
+        </div>
+      </div>
+      <p className="lab-sub">
+        {isTopology
+          ? "Turns a browser-only institutional Gemini Enterprise EDU subscription into a zero-DOM-bloat research co-processor for Codex, Claude Code, and Antigravity."
+          : "Only explicitly selected context crosses the bridge. Manual authentication, host allowlisting, 128 KiB payload caps, and secret-pattern rejection stay enforced locally."}
+      </p>
+      {isTopology ? (
+        <div className="arch-flow">
+          {[
+            ["01", "Primary Coding Agent (Codex / Claude Code / Antigravity)", "Invokes one Node.js CLI command (chat, research, or analyze) instead of burning its own context window on raw logs or web research."],
+            ["02", "Local Guardrail & CLI Layer (bridge.mjs)", "Validates the 128 KiB limit, explicit file-only arguments, allowed hosts, and rejects .env, private keys, or API token patterns."],
+            ["03", "Dedicated Local Chrome CDP (127.0.0.1:9222)", "Reuses a manually authenticated EDU browser session without exporting cookies, tokens, or automating MFA/CAPTCHA."],
+            ["04", "Compact JSON Return Payload", "Waits for Deep Research or Notebook completion and emits one clean JSON object so zero browser DOM noise enters the calling agent."],
+          ].map(([n, t, d]) => (
+            <div className="arch-step" key={n}>
+              <span className="taxon-idx">{n}</span>
+              <div><strong>{t}</strong><small>{d}</small></div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div className="matrix-table">
+          <div className="mx-row mx-head">
+            <span>Workload</span><span>Route</span><span>Policy</span><span>Outcome</span>
+          </div>
+          {routingRows.map(r => (
+            <div className="mx-row" key={r.task}>
+              <strong>{r.task}</strong>
+              <span className={r.ok ? "mx-ok" : "mx-warn"}>{r.owner}</span>
+              <span>{r.why}</span>
+              <span className={r.ok ? "mx-ok" : "mx-warn"}>{r.ok ? "Allowed" : "Rejected"}</span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

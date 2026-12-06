@@ -11,6 +11,8 @@ import {
   BarricadeArenaEmbed,
   PersonalAgentArchLab,
   AtsAblationLab,
+  IntentionWorkflowLab,
+  GeminiEduBridgeLab,
 } from "./InteractiveLabsB.jsx";
 
 export function LabRenderer({ kind }) {
@@ -35,6 +37,10 @@ export function LabRenderer({ kind }) {
       return <PersonalAgentArchLab />;
     case "ats-ablation":
       return <AtsAblationLab />;
+    case "intention":
+      return <IntentionWorkflowLab />;
+    case "gemini-edu":
+      return <GeminiEduBridgeLab />;
     default:
       return null;
   }

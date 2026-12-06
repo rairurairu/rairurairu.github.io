@@ -50,6 +50,48 @@ function StudioCardSvg({ slug }) {
           <rect x="34" y="146" width="70" height="12" rx="6" fill="#6d8bff" />
         </svg>
       );
+    case "all-you-need-is-intention":
+      return (
+        <svg viewBox="0 0 420 200" fill="none" aria-hidden="true">
+          <rect x="16" y="18" width="388" height="164" rx="14" className="pv-box" />
+          <text x="34" y="46" className="pv-sub">ANTI-POLLUTION GIT PROMPT JOURNAL · 5 HARNESSES</text>
+          <rect x="34" y="68" width="104" height="82" rx="10" className="pv-box pv-hi" />
+          <text x="86" y="102" textAnchor="middle" className="pv-t pv-val">Exact Prompts</text>
+          <text x="86" y="120" textAnchor="middle" className="pv-sub">.intention/ Git</text>
+          <text x="86" y="135" textAnchor="middle" className="pv-sub">0 model tokens</text>
+          <path d="M142 109H160" className="pv-line pv-acc" />
+          <rect x="164" y="68" width="100" height="82" rx="10" className="pv-box" />
+          <text x="214" y="102" textAnchor="middle" className="pv-t">Intent Checks</text>
+          <text x="214" y="120" textAnchor="middle" className="pv-sub">Cited IDs</text>
+          <text x="214" y="135" textAnchor="middle" className="pv-sub">Before old code</text>
+          <path d="M268 109H286" className="pv-line pv-acc" />
+          <rect x="290" y="68" width="96" height="82" rx="10" className="pv-box" />
+          <text x="338" y="96" textAnchor="middle" className="pv-t">Stronger</text>
+          <text x="338" y="112" textAnchor="middle" className="pv-t">Model</text>
+          <text x="338" y="133" textAnchor="middle" className="pv-sub">Refactor/Rebuild</text>
+        </svg>
+      );
+    case "gemini-edu-bridge":
+      return (
+        <svg viewBox="0 0 420 200" fill="none" aria-hidden="true">
+          <rect x="16" y="18" width="388" height="164" rx="14" className="pv-box" />
+          <text x="34" y="46" className="pv-sub">BROWSER-ONLY EDU QUOTA · SINGLE-JSON CDP CLI</text>
+          <rect x="34" y="68" width="102" height="82" rx="10" className="pv-box" />
+          <text x="85" y="100" textAnchor="middle" className="pv-t">Coding Agent</text>
+          <text x="85" y="118" textAnchor="middle" className="pv-sub">Codex / Claude</text>
+          <text x="85" y="134" textAnchor="middle" className="pv-sub">Antigravity</text>
+          <path d="M140 109H158" className="pv-line pv-acc" />
+          <rect x="162" y="68" width="98" height="82" rx="10" className="pv-box pv-hi" />
+          <text x="211" y="100" textAnchor="middle" className="pv-t pv-val">1-JSON CLI</text>
+          <text x="211" y="118" textAnchor="middle" className="pv-sub">Playwright CDP</text>
+          <text x="211" y="134" textAnchor="middle" className="pv-sub">0 DOM bloat</text>
+          <path d="M264 109H282" className="pv-line pv-acc" />
+          <rect x="286" y="68" width="100" height="82" rx="10" className="pv-box" />
+          <text x="336" y="100" textAnchor="middle" className="pv-t">Gemini EDU</text>
+          <text x="336" y="118" textAnchor="middle" className="pv-sub">Deep Research</text>
+          <text x="336" y="134" textAnchor="middle" className="pv-sub">Notebook Files</text>
+        </svg>
+      );
     case "personal-agent":
       return (
         <svg viewBox="0 0 420 200" fill="none" aria-hidden="true">

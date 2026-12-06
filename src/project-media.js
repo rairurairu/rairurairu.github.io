@@ -1,7 +1,7 @@
 // Rich visual galleries, video demos, interactive labs, and interview-lens metadata per project slug.
 
 export const INTERVIEW_LENSES = [
-  { id: "all", label: "All projects (12)" },
+  { id: "all", label: "All projects (14)" },
   { id: "ai-agents", label: "AI Agents & MCP" },
   { id: "fullstack", label: "Full-Stack & Systems" },
   { id: "quant", label: "Quant, Trading & Risk" },
@@ -289,6 +289,18 @@ export const PROJECT_MEDIA = {
         caption: "Paired per-seed firm profits across open, close, close-decoy, and close-dark cells (rounds 51 to 100).",
       },
     ],
+  },
+
+  "all-you-need-is-intention": {
+    lenses: ["ai-agents", "fullstack"],
+    lab: "intention",
+    proofBadges: ["Interactive Context-Debt Lab", "5 Coding Harnesses", "Open Source MIT"],
+  },
+
+  "gemini-edu-bridge": {
+    lenses: ["ai-agents", "fullstack"],
+    lab: "gemini-edu",
+    proofBadges: ["Interactive Offload Topology", "Single-JSON CDP CLI", "Fail-Closed Guardrails"],
   },
 
   "barricade-rl": {
