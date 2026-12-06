@@ -116,20 +116,58 @@ export function MediaGallery({ items, mode = "tabbed", label = "Interface walkth
   );
 }
 
-export function VideoDeck({ src, poster, title, duration, caption }) {
+export function VideoDeck({ src, poster, youtubeId, youtubeUrl, title, duration, caption, videos }) {
+  const list = videos && videos.length > 0
+    ? videos
+    : [{ src, poster, youtubeId, youtubeUrl, title, duration, caption, tab: title }];
+  const [idx, setIdx] = useState(0);
+  const cur = list[idx] || list[0];
+
   return (
     <div className="video-deck">
       <div className="deck-bar">
         <div className="deck-dots" aria-hidden="true"><i /><i /><i /></div>
-        <span className="deck-label">{title}</span>
-        {duration && <span className="video-dur">{duration}</span>}
+        <span className="deck-label">{cur.title}</span>
+        {cur.duration && <span className="video-dur">{cur.duration}</span>}
+        {cur.youtubeUrl && (
+          <a className="deck-expand" href={cur.youtubeUrl} target="_blank" rel="noreferrer">
+            YouTube ↗
+          </a>
+        )}
       </div>
+      {list.length > 1 && (
+        <div className="deck-tabs" role="tablist" aria-label="Video switcher">
+          {list.map((v, i) => (
+            <button
+              key={v.tab || v.title}
+              type="button"
+              role="tab"
+              aria-selected={i === idx}
+              className={`deck-tab${i === idx ? " is-active" : ""}`}
+              onClick={() => setIdx(i)}
+            >
+              <span>{String(i + 1).padStart(2, "0")}</span>
+              {v.tab || v.title}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="video-wrap">
-        <video controls preload="metadata" poster={poster} playsInline>
-          <source src={src} type="video/mp4" />
-        </video>
+        {cur.youtubeId ? (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${cur.youtubeId}?rel=0`}
+            title={cur.title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        ) : (
+          <video key={cur.src} controls preload="metadata" poster={cur.poster} playsInline>
+            <source src={cur.src} type="video/mp4" />
+          </video>
+        )}
       </div>
-      {caption && <div className="deck-foot"><p>{caption}</p></div>}
+      {cur.caption && <div className="deck-foot"><p>{cur.caption}</p></div>}
     </div>
   );
 }

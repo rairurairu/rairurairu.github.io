@@ -177,6 +177,7 @@ export const PROJECTS = [
       ["Built with", "Rust, TypeScript, Python, Claude"],
       ["Award", "Winner, “Reinventing Insurance for an AI-native World” track (sponsored by bolttech)"],
       ["Certificate", ["HKUST MBA Winner Certificate (PDF)", CERT_PDF]],
+      ["Concept video", ["Hong Kong AI Summit Hackathon Video (YouTube)", "https://youtu.be/kmr-sPA128E"]],
     ],
     stats: [
       { text: "Winner", l: "Hong Kong AI Summit insurance track, 200+ participants" },
@@ -474,6 +475,7 @@ export const PROJECTS = [
       ["Source code", ["PairUp on GitHub", "https://github.com/rairurairu/amazon-pair-up"]],
       ["Pricing rule", ["pairing-core on GitHub", "https://github.com/rairurairu/pairing-core"]],
       ["Submission", ["Devpost entry", "https://devpost.com/software/pairup-a-c2c-marketplace-for-alexa"]],
+      ["Demo video", ["Amazon Developer Hackathon Demo (YouTube)", "https://youtu.be/Q_CK5EL0stY"]],
     ],
     stats: [
       { text: "MCP Server", l: "any compatible AI agent connects natively on AWS Bedrock" },

@@ -13,13 +13,26 @@ export const PROJECT_MEDIA = {
   microinsurance: {
     lenses: ["ai-agents", "fullstack", "quant", "product"],
     lab: "microinsurance",
-    proofBadges: ["Demo Video (02:44)", "7 Interface Screens", "Winner Certificate PDF"],
+    proofBadges: ["2 Demo Videos", "7 Interface Screens", "Winner Certificate PDF"],
     video: {
-      src: "/media/microinsurance-demo.mp4",
-      poster: "/assets/img/micro/video-poster.jpg",
-      title: "Budget-Based Microinsurance · Full Platform Walkthrough",
-      duration: "02:44",
-      caption: "End-to-end walkthrough of the fixed-budget customer app, automatic parametric payouts, photo-verified prevention rewards, and operations fairness console.",
+      videos: [
+        {
+          tab: "Platform Walkthrough (02:44)",
+          src: "/media/microinsurance-demo.mp4",
+          poster: "/assets/img/micro/video-poster.jpg",
+          title: "Budget-Based Microinsurance · Full Platform Walkthrough",
+          duration: "02:44",
+          caption: "End-to-end walkthrough of the fixed-budget customer app, automatic parametric payouts, photo-verified prevention rewards, and operations fairness console.",
+        },
+        {
+          tab: "Hackathon Concept Video (YouTube)",
+          youtubeId: "kmr-sPA128E",
+          youtubeUrl: "https://youtu.be/kmr-sPA128E",
+          title: "Hong Kong AI Summit: BUILD ACROSS Hackathon · Winning Concept Video",
+          duration: "YouTube",
+          caption: "Original winning track presentation from the Hong Kong AI Summit: BUILD ACROSS Hackathon (200+ participants, Oct 2026).",
+        },
+      ],
     },
     galleryMode: "tabbed",
     galleryLabel: "Platform interfaces · Customer, Partner & Ops",
@@ -182,7 +195,14 @@ export const PROJECT_MEDIA = {
   pairup: {
     lenses: ["ai-agents", "fullstack", "product"],
     lab: "pairup",
-    proofBadges: ["Live Rule Simulator", "4 Dark-Mode Screens", "Open Source + Devpost"],
+    proofBadges: ["Demo Video (YouTube)", "Live Rule Simulator", "4 Dark-Mode Screens", "Open Source + Devpost"],
+    video: {
+      youtubeId: "Q_CK5EL0stY",
+      youtubeUrl: "https://youtu.be/Q_CK5EL0stY",
+      title: "PairUp · Build, Ship, Shape: Amazon Developer Hackathon Demo",
+      duration: "YouTube",
+      caption: "Live walkthrough of the AWS MCP marketplace on Amazon Bedrock, voice/text agent matching, and zero-haggle deterministic settlement.",
+    },
     galleryMode: "tabbed",
     galleryLabel: "PairUp · Agent-Native Marketplace UI",
     gallery: [
@@ -270,7 +290,46 @@ export const PROJECT_MEDIA = {
   "rockwool-strategy": {
     lenses: ["product", "quant"],
     lab: "rockwool",
-    proofBadges: ["Interactive Revenue Bridge", "Strategy Deck PDF"],
+    proofBadges: ["7 Key Deck Slides", "Interactive Revenue Bridge", "Full 16-Slide PDF"],
+    galleryMode: "tabbed",
+    galleryLabel: "ROCKWOOL Danish Insulation · Submission Deck Highlights",
+    gallery: [
+      {
+        title: "Executive Summary",
+        src: "/assets/img/rockwool/slide-01-exec-summary.png",
+        caption: "Two pre-tender commercial packages adding EUR 14.27M in incremental annual Danish sales by 2030.",
+      },
+      {
+        title: "Tender Diagnosis",
+        src: "/assets/img/rockwool/slide-02-tender-diagnosis.png",
+        caption: "Why brand selection reopens at tender and how pre-tender buyer access prevents substitution.",
+      },
+      {
+        title: "Package 1 · Logistics",
+        src: "/assets/img/rockwool/slide-06-rockcycle-return.png",
+        caption: "Rockcycle Return: scheduled site delivery paired with offcut collection and recycling proof.",
+      },
+      {
+        title: "Package 2 · Fire Design",
+        src: "/assets/img/rockwool/slide-07-fire-design.png",
+        caption: "Fire Design & Insurance: pre-tender continuity evidence delivered to owners and insurers.",
+      },
+      {
+        title: "2027 Staged Pilot",
+        src: "/assets/img/rockwool/slide-10-staged-pilot.png",
+        caption: "Conversion-gated 2027 pilot governance releasing staged investment on verified tender wins.",
+      },
+      {
+        title: "2030 Growth Scenarios",
+        src: "/assets/img/rockwool/slide-12-growth-scenarios.png",
+        caption: "Revenue trajectory against the EUR 60M baseline across conservative, base, and upside cases.",
+      },
+      {
+        title: "Conversion Math",
+        src: "/assets/img/rockwool/slide-14-conversion-math.png",
+        caption: "Value-weighted conversion lift across EUR 57.15M qualified bids plus EUR 2.20M merchant expansion.",
+      },
+    ],
   },
 
   "review-triage": {
