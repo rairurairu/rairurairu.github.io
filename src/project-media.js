@@ -118,15 +118,21 @@ export const PROJECT_MEDIA = {
     lenses: ["quant", "ai-agents", "fullstack"],
     lab: "ats-ablation",
     cardPreview: { src: "/assets/img/ats/command.png", alt: "ATS Control and Research Terminal interface" },
-    proofBadges: ["Interactive Ablation Lab", "Full Report PDF", "Open Source Repo", "5 Charts + 6 AWS Screens"],
+    proofBadges: ["Interactive 5-Arm Lab", "Full Report PDF", "Open Source Repo", "6 Figures + 6 AWS Screens"],
     galleryMode: "tabbed",
-    galleryLabel: "ATS Empirical Study Figures & Live AWS Control Terminal",
+    galleryLabel: "ATS Architecture, Empirical Study Figures & Live AWS Control Terminal",
     gallery: [
       {
-        title: "Architecture Ablation",
+        title: "5-Arm Fair Ablation",
         src: "/assets/img/ats/fig6-llm-architecture-ablation.svg",
         lightBg: true,
-        caption: "Controlled 4-arm ablation on the same frontier model and 9-ETF panel: 23.9x Skill Tax compute reduction, 8/8 invariant compliance, 0.00% benchmark drift, and 168x projected annual hybrid savings.",
+        caption: "Controlled 15-trial, 5-arm fair LLM architecture ablation on the same frontier model and 9-ETF panel: Scoped-Tool Harness cuts compute 5.04x in a fair Tools-ON test (21.8x lower variance, 35.4x annual savings), while optional 2-turn mode cuts compute 23.9x (168x annual savings) at 8/8 compliance and 0.00% drift.",
+      },
+      {
+        title: "3-Plane ATS Architecture",
+        src: "/assets/img/ats/fig0-ats-full-architecture.svg",
+        lightBg: true,
+        caption: "Complete Three-Plane ATS Architecture wrapping replaceable agent harnesses (Tools ON via host-gated scoped tools) inside deterministic ingestion, anti-drift memory, quant validation, OS-isolated Alpaca Paper execution, and anytime-valid prospective science.",
       },
       {
         title: "OOS Equity & Drawdowns",

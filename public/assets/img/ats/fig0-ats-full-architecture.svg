@@ -1,0 +1,165 @@
+<svg width="100%" viewBox="0 0 820 364" xmlns="http://www.w3.org/2000/svg" style="font-family:'STIX Two Text',Georgia,serif;">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arr-sky" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="2" y="2" width="816" height="360" rx="6" fill="#fcfcfd" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="14" y="18" font-size="8.2" font-weight="700" fill="#0f172a" letter-spacing="0.05em">COMPLETE AUTONOMOUS TRADING SYSTEM (ATS) · 284 COMMITS · 6 OS-ISOLATED IDENTITIES · HARNESS-AS-A-COMPONENT</text>
+
+  <!-- ==================== LEFT COLUMN: DETERMINISTIC INGESTION & CONTEXT ==================== -->
+  <rect x="12" y="26" width="186" height="314" rx="5" fill="#f8fafc" stroke="#94a3b8" stroke-width="0.9"/>
+  <text x="105" y="40" text-anchor="middle" font-size="7.6" font-weight="700" fill="#334155" letter-spacing="0.04em">DETERMINISTIC CONTEXT &amp; INGESTION</text>
+
+  <!-- Box L1: External Idea Scout -->
+  <rect x="20" y="48" width="170" height="68" rx="4" fill="#ffffff" stroke="#1b365d" stroke-width="1.1"/>
+  <text x="105" y="61" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1b365d">External Idea Scout</text>
+  <text x="105" y="73" text-anchor="middle" font-size="6.9" fill="#334155">Tier 1: SEC EDGAR 13F / N-PORT / Form 4</text>
+  <text x="105" y="84" text-anchor="middle" font-size="6.9" fill="#334155">Tier 2: arXiv q-fin · AlphaArch · Quantpedia</text>
+  <text x="105" y="95" text-anchor="middle" font-size="6.9" fill="#334155">Tier 3: Reddit r/algotrading · r/quant</text>
+  <text x="105" y="107" text-anchor="middle" font-size="6.6" font-weight="600" fill="#0f766e">Injection-Sanitized · &#8804;3&#215;400-char Cards</text>
+
+  <!-- Box L2: Continuous News Pipeline -->
+  <rect x="20" y="124" width="170" height="58" rx="4" fill="#ffffff" stroke="#1b365d" stroke-width="1.1"/>
+  <text x="105" y="137" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1b365d">15-Min News Pipeline</text>
+  <text x="105" y="149" text-anchor="middle" font-size="6.9" fill="#334155">Fed · SEC · BLS · CNBC RSS Feeds</text>
+  <text x="105" y="160" text-anchor="middle" font-size="6.9" fill="#334155">SQLite Watermark &amp; Revision Dedup</text>
+  <text x="105" y="172" text-anchor="middle" font-size="6.6" font-weight="600" fill="#0369a1">Batched News Agent Classification</text>
+
+  <!-- Box L3: Anti-Drift Memory & Knowledge -->
+  <rect x="20" y="190" width="170" height="72" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1.1"/>
+  <text x="105" y="203" text-anchor="middle" font-size="8.2" font-weight="700" fill="#92400e">Experience Memory &amp; Lib</text>
+  <text x="105" y="215" text-anchor="middle" font-size="6.9" fill="#78350f">&#8804;400-tok Summary of Last 20 Trials</text>
+  <text x="105" y="226" text-anchor="middle" font-size="6.9" fill="#78350f">Flags Saturated Clusters (|&#961;| &#8805; 0.70)</text>
+  <text x="105" y="237" text-anchor="middle" font-size="6.9" fill="#78350f">Typed Failure Codes (FAIL_REDUNDANT...)</text>
+  <text x="105" y="249" text-anchor="middle" font-size="6.6" font-weight="600" fill="#92400e">Persistent Method Knowledge Base</text>
+
+  <!-- Box L4: Market Store & Clocks -->
+  <rect x="20" y="270" width="170" height="62" rx="4" fill="#ffffff" stroke="#1b365d" stroke-width="1.1"/>
+  <text x="105" y="283" text-anchor="middle" font-size="8.2" font-weight="700" fill="#1b365d">Parquet / DuckDB Store</text>
+  <text x="105" y="295" text-anchor="middle" font-size="6.9" fill="#334155">Real 8-Col OHLCV + Split/Div Verification</text>
+  <text x="105" y="306" text-anchor="middle" font-size="6.9" fill="#334155">Causal tr_close (Bans adjusted_close)</text>
+  <text x="105" y="318" text-anchor="middle" font-size="6.6" font-weight="600" fill="#991b1b">Sealed Holdout Blackout Enforcement</text>
+
+  <!-- ==================== CENTER COLUMN: PLANE 1 (RESEARCH & SUPERVISION) ==================== -->
+  <rect x="216" y="26" width="356" height="314" rx="5" fill="#f8fafc" stroke="#1b365d" stroke-width="1.1"/>
+  <text x="394" y="40" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1b365d" letter-spacing="0.04em">PLANE 1: AUTONOMOUS RESEARCH &amp; SUPERVISION (ats-research · ats-offline)</text>
+
+  <!-- Scheduler Bar -->
+  <rect x="226" y="48" width="336" height="24" rx="3.5" fill="#1b365d"/>
+  <text x="394" y="63" text-anchor="middle" font-size="7.3" font-weight="700" fill="#ffffff">Deterministic Scheduler · Shared Quota/Billing Lock · Progress-Aware Loop Guard</text>
+
+  <!-- Dashed Box: Replaceable Agent Harness Component -->
+  <rect x="226" y="80" width="336" height="122" rx="5" fill="#eef6fb" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="5,2.5"/>
+  <text x="394" y="93" text-anchor="middle" font-size="7.1" font-weight="700" fill="#0369a1">REPLACEABLE AGENT HARNESS COMPONENT (HOST-GATED · SCOPED TOOLS ON)</text>
+  <text x="394" y="104" text-anchor="middle" font-size="6.1" fill="#0c4a6e">ATS Native MiniMax Harness · WorkSwarm (Process SDK host_tools / WS) · Copilot · Codex · Claude</text>
+
+  <!-- Sub-box C1: Strategy Research Harness -->
+  <rect x="234" y="112" width="186" height="82" rx="4" fill="#ffffff" stroke="#0369a1" stroke-width="1.0"/>
+  <text x="327" y="125" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0c4a6e">Strategy Research Harness</text>
+  <text x="327" y="137" text-anchor="middle" font-size="6.7" fill="#334155">Durable logical_session_id (Resume on Wait)</text>
+  <text x="327" y="148" text-anchor="middle" font-size="6.7" fill="#334155">Episodic Compaction (120k &#8594; 32k Tail)</text>
+  <text x="327" y="159" text-anchor="middle" font-size="6.7" fill="#334155">Stage 1: Economic Hyp. &#8594; factor_evaluate</text>
+  <text x="327" y="170" text-anchor="middle" font-size="6.7" fill="#334155">Stage 2: Survivors &#8594; quant_experiment</text>
+  <text x="327" y="183" text-anchor="middle" font-size="6.5" font-weight="700" fill="#0f766e">Strict Schema Exit: submit_final_answer</text>
+
+  <!-- Sub-box C2: Master Supervisor -->
+  <rect x="428" y="112" width="126" height="82" rx="4" fill="#ffffff" stroke="#0369a1" stroke-width="1.0"/>
+  <text x="491" y="125" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0c4a6e">Master Supervisor</text>
+  <text x="491" y="137" text-anchor="middle" font-size="6.7" fill="#334155">Health &amp; Bottleneck Audit</text>
+  <text x="491" y="148" text-anchor="middle" font-size="6.7" fill="#334155">Adaptive Quota / Routing</text>
+  <text x="491" y="159" text-anchor="middle" font-size="6.7" fill="#334155">Verified research_modules</text>
+  <text x="491" y="170" text-anchor="middle" font-size="6.7" fill="#991b1b">PROTECTED_PATHS Firewall</text>
+  <text x="491" y="183" text-anchor="middle" font-size="6.5" font-weight="700" fill="#b45309">Docker change_lab Verifier</text>
+
+  <!-- Bidirectional arrows between Harness and Deterministic Tools/Compute -->
+  <line x1="300" y1="202" x2="300" y2="218" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arr-sky)"/>
+  <line x1="316" y1="219" x2="316" y2="203" stroke="#0f766e" stroke-width="1.1" marker-end="url(#arr-teal)"/>
+  <line x1="478" y1="202" x2="478" y2="218" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arr-sky)"/>
+  <line x1="494" y1="219" x2="494" y2="203" stroke="#0f766e" stroke-width="1.1" marker-end="url(#arr-teal)"/>
+
+  <!-- Bottom Deterministic Tools & Async Compute Layer inside Plane 1 -->
+  <rect x="226" y="220" width="166" height="112" rx="4" fill="#f0fdf4" stroke="#0f766e" stroke-width="1.1"/>
+  <text x="309" y="233" text-anchor="middle" font-size="7.8" font-weight="700" fill="#0f766e">Host-Gated Scoped Tools</text>
+  <text x="309" y="245" text-anchor="middle" font-size="6.7" fill="#134e4a">CORE_QUANT_TOOLS (12 Tools):</text>
+  <text x="309" y="256" text-anchor="middle" font-size="6.6" fill="#134e4a">factor_evaluate · quant_experiment</text>
+  <text x="309" y="267" text-anchor="middle" font-size="6.6" fill="#134e4a">factor_library · experiment_ledger</text>
+  <text x="309" y="278" text-anchor="middle" font-size="6.6" fill="#134e4a">search_external_research (&#8804;2/sess)</text>
+  <text x="309" y="289" text-anchor="middle" font-size="6.6" fill="#134e4a">+ On-Demand HISTORICAL_EDGAR</text>
+  <text x="309" y="302" text-anchor="middle" font-size="6.6" font-weight="700" fill="#991b1b">DENIES: host shell / write / broker</text>
+  <text x="309" y="314" text-anchor="middle" font-size="6.5" fill="#134e4a">Quant Engine v4: Causal AST · HAC IC</text>
+  <text x="309" y="324" text-anchor="middle" font-size="6.5" fill="#134e4a">skfolio HRP/NCO · Prefix &#8804;1e-12 · PBO/DSR</text>
+
+  <rect x="400" y="220" width="162" height="112" rx="4" fill="#fffbeb" stroke="#b45309" stroke-width="1.1"/>
+  <text x="481" y="233" text-anchor="middle" font-size="7.8" font-weight="700" fill="#92400e">Sandboxed &amp; Async Compute</text>
+  <text x="481" y="246" text-anchor="middle" font-size="6.7" fill="#78350f">Docker research_python Sandbox</text>
+  <text x="481" y="257" text-anchor="middle" font-size="6.5" font-family="'JetBrains Mono',Consolas,monospace" fill="#78350f">--network none --read-only</text>
+  <text x="481" y="269" text-anchor="middle" font-size="6.7" fill="#78350f">submit_compute_job + suspend_session</text>
+  <text x="481" y="280" text-anchor="middle" font-size="6.7" fill="#78350f">Offline Worker (PrivateNetwork=yes)</text>
+  <text x="481" y="291" text-anchor="middle" font-size="6.7" fill="#78350f">Up to 60 Symbols &#215; 2,520 Sessions</text>
+  <text x="481" y="304" text-anchor="middle" font-size="6.6" font-weight="700" fill="#0f766e">Append-Only SQLite Trial Ledger</text>
+  <text x="481" y="315" text-anchor="middle" font-size="6.5" fill="#78350f">Tracks Effective Trials N_eff &amp;</text>
+  <text x="481" y="325" text-anchor="middle" font-size="6.5" fill="#78350f">Exports Frozen Recipe Catalog</text>
+
+  <!-- ==================== RIGHT COLUMN: PLANE 2 & PLANE 3 ==================== -->
+  <!-- Plane 2: Paper Execution -->
+  <rect x="592" y="26" width="216" height="176" rx="5" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.1"/>
+  <text x="700" y="40" text-anchor="middle" font-size="7.5" font-weight="700" fill="#991b1b" letter-spacing="0.03em">PLANE 2: OS-ISOLATED PAPER EXECUTION</text>
+  <text x="700" y="50" text-anchor="middle" font-size="6.5" fill="#7f1d1d">(ats-paper · ats-screen · Root-Owned Authority)</text>
+
+  <rect x="602" y="58" width="196" height="44" rx="3.5" fill="#ffffff" stroke="#b91c1c" stroke-width="0.9"/>
+  <text x="700" y="70" text-anchor="middle" font-size="7.6" font-weight="700" fill="#991b1b">Non-Circular Paper Replay</text>
+  <text x="700" y="81" text-anchor="middle" font-size="6.6" fill="#334155">Independently Replays Frozen Recipes on</text>
+  <text x="700" y="92" text-anchor="middle" font-size="6.6" fill="#334155">Paper-Acquired Bars (v4 Statistical Gate)</text>
+
+  <rect x="602" y="109" width="196" height="44" rx="3.5" fill="#ffffff" stroke="#b91c1c" stroke-width="0.9"/>
+  <text x="700" y="121" text-anchor="middle" font-size="7.6" font-weight="700" fill="#991b1b">Central Multi-Strategy Paper Book</text>
+  <text x="700" y="132" text-anchor="middle" font-size="6.6" fill="#334155">636 Eligible US Equities · Shadow NAV</text>
+  <text x="700" y="143" text-anchor="middle" font-size="6.6" fill="#334155">Costed Replacement · $10k / $9.5k Cap</text>
+
+  <rect x="602" y="160" width="196" height="34" rx="3.5" fill="#991b1b"/>
+  <text x="700" y="174" text-anchor="middle" font-size="7.3" font-weight="700" fill="#ffffff">Alpaca Paper Gate &amp; Broker Ledger</text>
+  <text x="700" y="186" text-anchor="middle" font-size="6.4" fill="#fee2e2">IEX Quote Checks · Live Trading Disabled</text>
+
+  <!-- Plane 3: Prospective Science & Terminal -->
+  <rect x="592" y="212" width="216" height="128" rx="5" fill="#f1f5f9" stroke="#334155" stroke-width="1.1"/>
+  <text x="700" y="226" text-anchor="middle" font-size="7.5" font-weight="700" fill="#0f172a" letter-spacing="0.03em">PLANE 3: SCIENCE &amp; CONTROL TERMINAL</text>
+
+  <rect x="602" y="234" width="196" height="52" rx="3.5" fill="#ffffff" stroke="#1b365d" stroke-width="0.9"/>
+  <text x="700" y="246" text-anchor="middle" font-size="7.6" font-weight="700" fill="#1b365d">Prospective Science Registry</text>
+  <text x="700" y="257" text-anchor="middle" font-size="6.6" fill="#334155">Append-Only SQLite (NO UPDATE/DELETE)</text>
+  <text x="700" y="268" text-anchor="middle" font-size="6.6" fill="#334155">Anytime-Valid Relative-Wealth Betting</text>
+  <text x="700" y="279" text-anchor="middle" font-size="6.6" fill="#0f766e">Weighted Ville FWER (&#945; = 0.05)</text>
+
+  <rect x="602" y="294" width="196" height="38" rx="3.5" fill="#ffffff" stroke="#475569" stroke-width="0.9"/>
+  <text x="700" y="306" text-anchor="middle" font-size="7.6" font-weight="700" fill="#0f172a">Control Terminal (ats-terminal)</text>
+  <text x="700" y="317" text-anchor="middle" font-size="6.6" fill="#334155">Loopback 127.0.0.1:8765 · 0 LLM Calls</text>
+  <text x="700" y="327" text-anchor="middle" font-size="6.4" fill="#475569">7 Auth Views · Strict CSP · Read-Only Socket</text>
+
+  <!-- ==================== INTER-COLUMN ARROWS ==================== -->
+  <!-- Left -> Plane 1 -->
+  <line x1="198" y1="82" x2="224" y2="124" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr)"/>
+  <line x1="198" y1="153" x2="224" y2="148" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr)"/>
+  <line x1="198" y1="226" x2="224" y2="176" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr)"/>
+  <line x1="198" y1="296" x2="224" y2="276" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr)"/>
+
+  <!-- Plane 1 -> Plane 2 (Frozen Recipes Only) -->
+  <path d="M 562,315 L 579,315 L 579,80 L 590,80" fill="none" stroke="#1e293b" stroke-width="1.2" marker-end="url(#arr)"/>
+  <rect x="573" y="112" width="13" height="60" rx="2" fill="#fcfcfd"/>
+  <text x="581.5" y="142" text-anchor="middle" font-size="6.0" font-weight="700" fill="#1b365d" transform="rotate(-90 581.5 142)">Frozen Recipes</text>
+
+  <!-- Plane 2 -> Plane 3 -->
+  <line x1="700" y1="202" x2="700" y2="232" stroke="#1e293b" stroke-width="1.1" marker-end="url(#arr)"/>
+
+  <!-- Plane 2 -> Left/Plane 1 feedback (dotted) -->
+  <path d="M 592,188 L 586,188 L 586,346 L 105,346 L 105,334" fill="none" stroke="#64748b" stroke-width="0.9" stroke-dasharray="3,2" marker-end="url(#arr)"/>
+  <text x="350" y="357" text-anchor="middle" font-size="6.4" fill="#475569">Execution Statistics &amp; Reconciled Paper Fills Feed Back to Research Context (Zero Broker Credentials Exposed)</text>
+</svg>

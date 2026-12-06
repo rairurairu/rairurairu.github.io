@@ -189,28 +189,35 @@ export function AtsAblationLab() {
 
   const computeBars = [
     {
-      label: "Skill Agent (SKILL.md loop · 22.3 turns · 29.3 tool calls)",
-      val: "23.9x",
-      sub: "3,080M nano-AIU · 5.3 min",
+      label: "Skill Agent (SKILL.md, Tools ON · 22.3 turns · 29.3 tool calls)",
+      val: "5.04x / 23.9x",
+      sub: "3,080M nano-AIU · 5.3 min · 5,808 tool-schema tok",
       pct: 100,
       tone: "amber",
     },
     {
-      label: "Raw Agent (free-form loop · 9.0 turns · 9.3 tool calls)",
-      val: "6.9x",
-      sub: "882M nano-AIU · 2.0 min",
+      label: "Raw Agent (free-form, Tools ON · 9.0 turns · 9.3 tool calls)",
+      val: "1.44x / 6.9x",
+      sub: "882M nano-AIU · 2.0 min · 5,808 tool-schema tok",
       pct: 29,
       tone: "muted",
     },
     {
-      label: "Component System (ours · 2.0 turns · 0 tool calls)",
-      val: "1.0x",
-      sub: "129M nano-AIU · 0 tool tokens",
+      label: "Scoped-Tool Harness (Ours, Mode A, Tools ON · 11.0 turns · 14.7 calls)",
+      val: "1.00x Fair",
+      sub: "611M nano-AIU · 96.7s · same 5,808 tool-schema tok",
+      pct: 20,
+      tone: "emerald",
+    },
+    {
+      label: "2-Turn Contract (Ours, Mode B, 0-Tool · 2.0 turns · 0 calls)",
+      val: "0.21x / 1.0x",
+      sub: "129M nano-AIU · 64.9s · 0 tool tokens",
       pct: 5,
       tone: "emerald",
     },
     {
-      label: "Deterministic Control (0-LLM scheduled baseline)",
+      label: "Deterministic Tick (Ours, 0-LLM scheduled baseline)",
       val: "0.0x",
       sub: "0 LLM compute · 0.00% drift",
       pct: 1,
@@ -220,28 +227,35 @@ export function AtsAblationLab() {
 
   const auditRows = [
     {
-      arm: "Raw Agent (Free-Form)",
+      arm: "Raw Agent (Tools ON)",
       score: "2.67 / 8",
       ew: "+4.26% .. +41.39%",
       note: "3/3 leaked adjusted_close; skipped next-open lag & purged WF-CV",
       ok: false,
     },
     {
-      arm: "Skill Agent (SKILL.md)",
+      arm: "Skill Agent (SKILL.md, Tools ON)",
       score: "7.67 / 8",
       ew: "+28.44% .. +70.68%",
       note: "Silent +43.2 pp split double-counting bug in Trial #3",
       ok: false,
     },
     {
-      arm: "Component System (Ours)",
+      arm: "Scoped-Tool Harness (Ours, Tools ON)",
       score: "8.00 / 8",
       ew: "+27.49% (0.00% drift)",
-      note: "Tool-denied JSON boundary + fail-closed AST & ledger gates",
+      note: "Fair Tools-ON test: 5.04x less compute, 21.8x lower variance, 0 ad-hoc backtest scripts",
       ok: true,
     },
     {
-      arm: "Deterministic (0-LLM)",
+      arm: "2-Turn Contract (Ours, 0-Tool)",
+      score: "8.00 / 8",
+      ew: "+27.49% (0.00% drift)",
+      note: "Bounded JSON boundary: 23.9x less compute per run, 168x annual savings",
+      ok: true,
+    },
+    {
+      arm: "Deterministic Tick (0-LLM)",
       score: "8.00 / 8",
       ew: "+27.49% (0.00% drift)",
       note: "Bit-for-bit baseline for daily scheduled operations",
@@ -253,8 +267,8 @@ export function AtsAblationLab() {
     <div className="lab-card">
       <div className="lab-head">
         <div>
-          <span className="lab-kicker">Controlled 4-arm architecture ablation · Same model &amp; 9-ETF panel</span>
-          <strong>{isCompute ? "The 23.9x Skill Tax vs. bounded LLM components" : "8-invariant anti-leakage & benchmark integrity audit"}</strong>
+          <span className="lab-kicker">Controlled 15-trial, 5-arm fair ablation · Same model &amp; 9-ETF panel</span>
+          <strong>{isCompute ? "Fair Tools-ON win (5.04x) & 2-turn savings (23.9x) vs. Skill Tax" : "8-invariant anti-leakage & benchmark integrity audit"}</strong>
         </div>
         <div className="lab-pills" role="tablist">
           <button type="button" role="tab" aria-selected={isCompute} className={`lab-pill${isCompute ? " is-active" : ""}`} onClick={() => setView("compute")}>Compute &amp; Efficiency</button>
@@ -263,7 +277,7 @@ export function AtsAblationLab() {
       </div>
       <p className="lab-sub">
         {isCompute
-          ? "Twelve controlled trials (3 per arm) on the exact same frozen 626-session 9-ETF panel and frontier model. Separating LLMs into 2-turn tool-denied components cuts compute 23.9x per run (and projects 168x annual savings on a hybrid weekly-research + daily-deterministic 24/7 schedule)."
+          ? "Fifteen controlled trials (3 per arm) on the exact same frozen 626-session 9-ETF panel and frontier model. Even with tool calling fully enabled (same 5,808-token schema overhead), our Scoped-Tool Harness cuts compute 5.04x vs. Skill Agent (35.4x annual hybrid savings) and beats Raw Agent by 1.44x; optional 2-turn zero-tool mode saves 23.9x per run (168x annually)."
           : "Every run was scored against 8 binary invariants (no adjusted_close, next-open lag, purged WF-CV, 2x cost stress, prefix causality <= 1e-12, DSR/PBO/SPA, SQLite ledger, equal-weight benchmark accuracy)."}
       </p>
       {isCompute ? (
