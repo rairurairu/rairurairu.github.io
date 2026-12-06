@@ -601,12 +601,6 @@ export const PAGES = [
     title: "Tony Tsang (TSANG Cheuk Nam) · Industrial Engineering & Engineering Management + AI · HKUST",
     desc: "Final-year HKUST Industrial Engineering & Engineering Management + AI student. Hong Kong AI Summit track winner (200+ participants). Projects in AI systems, optimization, LLM evaluation, and SEO/AEO/GEO. Graduating Dec 2026; available immediately.",
   },
-  {
-    id: "interview",
-    path: "/interview/",
-    title: "Live Demos & Interview Deck · Tony Tsang",
-    desc: "Interactive interview hub for Tony Tsang (TSANG Cheuk Nam): filter 12 projects by role lens and jump directly into live demos, product videos, terminal captures, interactive simulators, and decks.",
-  },
   ...PROJECTS.map(p => ({
     id: p.slug,
     path: `/work/${p.slug}/`,

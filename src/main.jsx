@@ -6,7 +6,6 @@ import "./showcase.css";
 
 // Pre-rendered pages carry their id; the dev server falls back to the URL.
 const fromPath = () => {
-  if (location.pathname.startsWith("/interview")) return "interview";
   const m = location.pathname.match(/^\/work\/([^/]+)/);
   return m ? m[1] : "home";
 };

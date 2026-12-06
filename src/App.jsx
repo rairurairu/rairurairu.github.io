@@ -1,10 +1,10 @@
+import { useState } from "react";
 import { motion } from "motion/react";
 import { Reveal, BlurWords, Count, Bars, Magnetic, TiltCard, Spotlight, ScrollProgress, useHideOnScroll } from "./components/motion.jsx";
 import { ProjectVisual } from "./components/visuals.jsx";
 import { MediaGallery, VideoDeck } from "./components/MediaDeck.jsx";
 import { LabRenderer } from "./components/LabRenderer.jsx";
-import { InterviewDeck } from "./components/InterviewDeck.jsx";
-import { PROJECT_MEDIA } from "./project-media.js";
+import { INTERVIEW_LENSES, PROJECT_MEDIA } from "./project-media.js";
 import {
   PERSON, HERO_SNAPSHOT, PROJECTS, MORE, AWARD, ROLES,
   SKILLS, LANGUAGES, COURSES, COURSEWORK_GROUPS,
@@ -19,7 +19,6 @@ function Nav() {
         <a href="/" className="brand">Tony Tsang</a>
         <nav aria-label="Main">
           <a className="hide-sm" href="/#projects">Projects</a>
-          <a className="nav-deck" href="/interview/">Interview Deck</a>
           <a className="hide-sm" href="/#awards">Awards</a>
           <a className="hide-sm" href="/#about">About</a>
           <a className="hide-sm" href="/#skills">Skills</a>
@@ -65,9 +64,13 @@ function Tags({ items }) {
 }
 
 function Home() {
+  const [lens, setLens] = useState("all");
   const featured = PROJECTS.find(p => p.tier === "featured");
   const core = PROJECTS.filter(p => p.tier === "core");
   const additional = PROJECTS.filter(p => p.tier === "additional");
+  const filtered = lens === "all"
+    ? null
+    : PROJECTS.filter(p => (PROJECT_MEDIA[p.slug]?.lenses || []).includes(lens));
 
   return (
     <>
@@ -83,8 +86,8 @@ function Home() {
             <Reveal className="deg" delay={0.28} y={10}>{PERSON.degree}</Reveal>
             <Reveal as="p" className="lede" delay={0.38} y={10}>{PERSON.lede}</Reveal>
             <Reveal className="acts" delay={0.48} y={10} blur={false}>
-              <Magnetic href="/interview/" className="btn-solid">Interview Deck <span aria-hidden="true">→</span></Magnetic>
-              <a className="btn-ghost" href={CV}>Download CV ↓</a>
+              <Magnetic href={CV} className="btn-solid">Download CV <span aria-hidden="true">↓</span></Magnetic>
+              <a className="btn-ghost" href="#projects">Selected projects</a>
               <a className="btn-ghost hide-xs" href={GITHUB} target="_blank" rel="noreferrer">GitHub</a>
             </Reveal>
           </div>
@@ -112,101 +115,163 @@ function Home() {
       <section id="projects" className="wrap sec">
         <div className="sec-head">
           <Reveal as="h2">Selected projects</Reveal>
-          <Reveal as="p" className="sec-sub">Ordered by depth and measurable impact across AI systems, optimization, and organic growth.</Reveal>
+          <Reveal as="p" className="sec-sub">Filter by domain or open any case study for live demos, product videos, interactive labs, and decks.</Reveal>
         </div>
 
-        {featured && (
-          <Reveal className="featured-wrap">
-            <TiltCard href={`/work/${featured.slug}/`} className="featured-card">
-              <div className="featured-copy">
-                <span className="m">{featured.meta}</span>
-                <span className="t">{featured.title}</span>
-                <span className="s">{featured.summary}</span>
-                <div className="featured-metrics">
-                  <div className="fm-item">
-                    <span className="n">
-                      <Count n={featured.stat.n} d={featured.stat.d} pre={featured.stat.pre} /><small>{featured.stat.u}</small>
+        <div className="lens-bar home-lens" role="tablist" aria-label="Filter projects by domain">
+          {INTERVIEW_LENSES.map(l => (
+            <button
+              key={l.id}
+              type="button"
+              role="tab"
+              aria-selected={lens === l.id}
+              className={`lens-btn${lens === l.id ? " is-active" : ""}`}
+              onClick={() => setLens(l.id)}
+            >
+              {l.label}
+            </button>
+          ))}
+        </div>
+
+        {filtered ? (
+          <div className="hub-grid">
+            {filtered.map(p => {
+              const media = PROJECT_MEDIA[p.slug] || {};
+              const thumb = media.video?.poster || media.gallery?.[0]?.src || null;
+              const isLight = media.gallery?.[0]?.lightBg && !media.video?.poster;
+              return (
+                <a key={p.slug} href={`/work/${p.slug}/`} className="hub-card">
+                  {thumb && (
+                    <div className={`hub-thumb${isLight ? " is-light" : ""}`}>
+                      <img src={thumb} alt={p.title} loading="lazy" />
+                    </div>
+                  )}
+                  <div className="hub-body">
+                    <span className="m">{p.meta}</span>
+                    <h3>{p.title}</h3>
+                    <p>{p.summary}</p>
+                    {media.proofBadges && (
+                      <div className="proof-pills">
+                        {media.proofBadges.map(b => <span key={b}>{b}</span>)}
+                      </div>
+                    )}
+                    <div className="hub-foot">
+                      <span className="hub-stat">
+                        {p.stat?.text || `${p.stat?.pre || ""}${p.stat?.n}${p.stat?.u || ""}`}
+                      </span>
+                      <span className="go">Case study →</span>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
+          </div>
+        ) : (
+          <>
+            {featured && (
+              <Reveal className="featured-wrap">
+                <TiltCard href={`/work/${featured.slug}/`} className="featured-card">
+                  <div className="featured-copy">
+                    <span className="m">{featured.meta}</span>
+                    <span className="t">{featured.title}</span>
+                    <span className="s">{featured.summary}</span>
+                    {PROJECT_MEDIA[featured.slug]?.proofBadges && (
+                      <div className="proof-pills">
+                        {PROJECT_MEDIA[featured.slug].proofBadges.map(b => <span key={b}>{b}</span>)}
+                      </div>
+                    )}
+                    <div className="featured-metrics">
+                      <div className="fm-item">
+                        <span className="n">
+                          <Count n={featured.stat.n} d={featured.stat.d} pre={featured.stat.pre} /><small>{featured.stat.u}</small>
+                        </span>
+                        <span className="l">{featured.stat.l}</span>
+                      </div>
+                      <div className="fm-item">
+                        <span className="n">200<small>+</small></span>
+                        <span className="l">participants · Hong Kong AI Summit track winner</span>
+                      </div>
+                    </div>
+                    <span className="foot-row">
+                      <Tags items={featured.tech} />
+                      <span className="go">Case study <span aria-hidden="true">→</span></span>
                     </span>
-                    <span className="l">{featured.stat.l}</span>
                   </div>
-                  <div className="fm-item">
-                    <span className="n">200<small>+</small></span>
-                    <span className="l">participants · Hong Kong AI Summit track winner</span>
+                  <div className="featured-media">
+                    <div className="media-frame">
+                      <img
+                        src="/assets/img/micro-cover.png"
+                        alt="Budget-Based Microinsurance customer cover allocation interface"
+                        width="440"
+                        height="480"
+                        loading="eager"
+                      />
+                    </div>
                   </div>
-                </div>
-                <span className="foot-row">
-                  <Tags items={featured.tech} />
-                  <span className="go">Case study <span aria-hidden="true">→</span></span>
-                </span>
-              </div>
-              <div className="featured-media">
-                <div className="media-frame">
-                  <img
-                    src="/assets/img/micro-cover.png"
-                    alt="Budget-Based Microinsurance customer cover allocation interface"
-                    width="440"
-                    height="480"
-                    loading="eager"
-                  />
-                </div>
-              </div>
-            </TiltCard>
-          </Reveal>
+                </TiltCard>
+              </Reveal>
+            )}
+
+            <div className="cards core-cards">
+              {core.map((p, i) => (
+                <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
+                  <TiltCard href={`/work/${p.slug}/`}>
+                    <span className="m">{p.meta}</span>
+                    <span className="t">{p.title}</span>
+                    <span className="s">{p.summary}</span>
+                    <ProjectVisual slug={p.slug} />
+                    {PROJECT_MEDIA[p.slug]?.proofBadges && (
+                      <div className="proof-pills">
+                        {PROJECT_MEDIA[p.slug].proofBadges.map(b => <span key={b}>{b}</span>)}
+                      </div>
+                    )}
+                    {p.stat && (
+                      <div className="stat-inline">
+                        <span className="n">
+                          {p.stat.text ? p.stat.text : <Count n={p.stat.n} d={p.stat.d || 0} pre={p.stat.pre || ""} />}
+                          <small>{p.stat.u}</small>
+                        </span>
+                        <span className="l">{p.stat.l}</span>
+                      </div>
+                    )}
+                    <span className="foot-row">
+                      <Tags items={p.tech} />
+                      <span className="go">Case study <span aria-hidden="true">→</span></span>
+                    </span>
+                  </TiltCard>
+                </Reveal>
+              ))}
+            </div>
+
+            <Reveal as="h3" className="sub-heading">Engineering, quant, strategy &amp; safety research</Reveal>
+            <div className="cards add-cards">
+              {additional.map((p, i) => (
+                <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
+                  <TiltCard href={`/work/${p.slug}/`} className="card-compact">
+                    <span className="m">{p.meta}</span>
+                    <span className="t">{p.title}</span>
+                    <span className="s">{p.summary}</span>
+                    {PROJECT_MEDIA[p.slug]?.proofBadges && (
+                      <div className="proof-pills">
+                        {PROJECT_MEDIA[p.slug].proofBadges.map(b => <span key={b}>{b}</span>)}
+                      </div>
+                    )}
+                    {p.stat && (
+                      <div className="compact-metric">
+                        <strong>{p.stat.text}</strong>
+                        <span>{p.stat.l}</span>
+                      </div>
+                    )}
+                    <span className="foot-row">
+                      <Tags items={p.tech} />
+                      <span className="go">Case study <span aria-hidden="true">→</span></span>
+                    </span>
+                  </TiltCard>
+                </Reveal>
+              ))}
+            </div>
+          </>
         )}
-
-        <div className="cards core-cards">
-          {core.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
-              <TiltCard href={`/work/${p.slug}/`}>
-                <span className="m">{p.meta}</span>
-                <span className="t">{p.title}</span>
-                <span className="s">{p.summary}</span>
-                <ProjectVisual slug={p.slug} />
-                {p.stat && (
-                  <div className="stat-inline">
-                    <span className="n">
-                      {p.stat.text ? p.stat.text : <Count n={p.stat.n} d={p.stat.d || 0} pre={p.stat.pre || ""} />}
-                      <small>{p.stat.u}</small>
-                    </span>
-                    <span className="l">{p.stat.l}</span>
-                  </div>
-                )}
-                <span className="foot-row">
-                  <Tags items={p.tech} />
-                  <span className="go">Case study <span aria-hidden="true">→</span></span>
-                </span>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
-
-        <Reveal as="h3" className="sub-heading">Engineering, quant, strategy &amp; safety research</Reveal>
-        <div className="cards add-cards">
-          {additional.map((p, i) => (
-            <Reveal key={p.slug} delay={(i % 2) * 0.08} className="card-wrap">
-              <TiltCard href={`/work/${p.slug}/`} className="card-compact">
-                <span className="m">{p.meta}</span>
-                <span className="t">{p.title}</span>
-                <span className="s">{p.summary}</span>
-                {PROJECT_MEDIA[p.slug]?.proofBadges && (
-                  <div className="proof-pills">
-                    {PROJECT_MEDIA[p.slug].proofBadges.map(b => <span key={b}>{b}</span>)}
-                  </div>
-                )}
-                {p.stat && (
-                  <div className="compact-metric">
-                    <strong>{p.stat.text}</strong>
-                    <span>{p.stat.l}</span>
-                  </div>
-                )}
-                <span className="foot-row">
-                  <Tags items={p.tech} />
-                  <span className="go">Case study <span aria-hidden="true">→</span></span>
-                </span>
-              </TiltCard>
-            </Reveal>
-          ))}
-        </div>
 
         <div className="more">
           {MORE.map((m, i) => (
@@ -323,8 +388,6 @@ function Case({ slug }) {
     <article className="wrap case">
       <Reveal as="p" className="crumb" blur={false} y={6}>
         <a href="/#projects">← All projects</a>
-        {" · "}
-        <a href="/interview/">Interview Deck</a>
       </Reveal>
       <Reveal as="p" className="kicker" y={8}>{p.meta}</Reveal>
       <BlurWords text={p.title} as="h1" delay={0.05} />
@@ -436,7 +499,6 @@ function NotFound() {
 export default function App({ id }) {
   const page =
     id === "home" ? <Home /> :
-    id === "interview" ? <InterviewDeck /> :
     id === "404" ? <NotFound /> :
     <Case slug={id} />;
   return <Shell>{page}</Shell>;

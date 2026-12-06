@@ -350,6 +350,8 @@
 .ql-pill.tone-amber { background: rgba(245, 158, 11, 0.14); border-color: rgba(251, 191, 36, 0.4); color: #fde68a; }
 
 .lens-bar { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 0 24px; border-top: 1px solid var(--line); }
+.home-lens { border-top: 0; padding: 0 0 22px; }
+.hub-body h3 { font-size: 21px; margin: 0; letter-spacing: -0.025em; }
 .lens-btn {
   appearance: none;
   padding: 9px 15px; border-radius: 999px;
