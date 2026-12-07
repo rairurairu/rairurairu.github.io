@@ -109,43 +109,53 @@ export const EXTRA_PROJECTS = [
     slug: "barricade-rl",
     tier: "additional",
     title: "Barricade Self-Play AI",
-    meta: "Nov 2026 · Self-play reinforcement learning & evaluation",
-    summary: "Built a self-play RL system and playable browser demo showing a stronger outcome predictor lost 57% of head-to-head matches to the self-play policy.",
-    stat: { text: "Playable AI", l: "stronger outcome predictor lost 57% head-to-head · live browser demo" },
+    meta: "Nov – Dec 2026 · Self-play reinforcement learning & controlled evaluation",
+    summary: "Audited a self-play RL system across 340,560 paired games and 1,752 generations, proving +60 to +76 Elo over supervised baselines at 3-ply while uncovering an offline calibration paradox (ρ = -0.815 with human move agreement).",
+    stat: { text: "340,560", l: "paired games audited · +60–76 Elo over supervised baselines · live browser AI" },
     courses: ["DL_DA", "SML"],
     tech: ["Python", "PyTorch", "Rust", "WASM"],
-    desc: "Self-play reinforcement learning system and live Rust/WASM browser demo for Barricade, demonstrating why predictive accuracy diverges from decision quality under seat-swapped rematch gates.",
+    desc: "Self-play reinforcement learning system, Rust search engine, live Rust/WASM browser demo, and 340,560-game controlled evaluation for Barricade covering multi-depth Elo, selector attribution, promotion-gate power, and the offline calibration paradox.",
     facts: [
       ["Role", "ML engineer & evaluation lead"],
       ["Built with", "Python, PyTorch, Rust, WebAssembly"],
       ["Live demo", ["Play against the AI in browser", "/demos/barricade/"]],
-      ["Deck", ["Evaluation presentation (PDF)", "/docs/barricade-presentation.pdf"]],
+      ["Report", ["Final technical report (PDF)", "/docs/barricade-report.pdf"]],
     ],
     stats: [
-      { text: "57% Loss", l: "stronger outcome predictor (62.2% vs 55.9%) lost head-to-head to self-play" },
-      { text: "Seat-Swapped", l: "fresh-opening rematch gates prevented premature model promotion" },
+      { text: "340,560", l: "paired games across 1,752 generations, multi-depth round-robins & ablations" },
+      { text: "+60–76 Elo", l: "late self-play gain over supervised baselines at 3-ply (G1752: 1048.2 Elo)" },
+      { text: "ρ = -0.815", l: "2-ply Elo vs. human top-1 move agreement across 16,452 human positions" },
+      { text: "15.8% Power", l: "legacy 60% gate at n=120 trapped genuine +4–5 pp self-play gains" },
     ],
     sections: [
       {
         h: "The question",
         p: [
-          "Does higher outcome-prediction accuracy automatically produce a stronger decision policy? In sequential games and operational control, optimizing supervised prediction metrics can diverge sharply from actual head-to-head decision strength.",
+          "Can a compact neural value network trained through self-play outperform pathfinding heuristics and supervised value models under shared fixed-depth search, and why did an autonomous training pipeline stall for a month while an independent evolutionary trainer completed 1,752 generations?",
         ],
       },
       {
         h: "What I built & proved",
         list: [
           [
-            "Prediction accuracy vs. decision quality",
-            "Trained a supervised outcome predictor scoring 62.2% versus 55.9% on the same prediction test, yet it lost 57% of head-to-head matches (129–171) to the self-play policy under identical search rules and seat-swapped openings.",
+            "Confirmed 3-ply self-play gains across 340,560 games",
+            "Built a fixed-depth Rust alpha-beta search engine and five-phase paired-opening evaluation suite comparing 14 models across 4 families. At 3-ply search, late self-play checkpoints decisively beat both the frozen champion and all supervised models: G1752 reached 1048.2 Elo (+48.2 over champion, +59.9 to +75.7 over simulated-game supervised baselines) and G1522 won 54.95% (1,099/2,000, p = 1.0×10⁻⁵) against the champion.",
           ],
           [
-            "Fresh-opening promotion gates",
-            "Enforced seat-swapped rematches on fresh openings before promoting any challenger. After a screening winner reversed on fresh openings, the frozen incumbent was retained rather than shipping an overfit checkpoint.",
+            "Code-level post-mortem & selector attribution",
+            "Traced the one-month stall to five concrete defects, led by an underpowered 60% promotion gate (15.8% statistical power at n=120 for a true +5 pp edge) and a disconnected weak-family pipeline. Normalizing a hidden wall-cost default (0.50 → 0.75) removed a +6.5 to +11.0 pp confound (+9.88 pp on the zero-network control), isolating the clean neural value contribution.",
+          ],
+          [
+            "Depth reordering & winner's-curse control",
+            "Showed that 1-ply rankings do not predict 3-ply strength (Spearman ρ = 0.294 vs. ρ = 0.825 for 2-ply vs. 3-ply) and that selecting top-5 peaks from 1,752 noisy generations induces 14.7–19.1 pp of winner's-curse shrinkage, requiring independent high-N confirmation and Benjamini-Hochberg / Holm multiplicity control.",
+          ],
+          [
+            "Offline calibration & human-imitation paradox",
+            "Evaluated all 14 models on 16,452 recorded human positions and found that stronger closed-loop agents agreed less with human top-1 moves (ρ = -0.815 at 2-ply, ρ = -0.678 at 3-ply) and had higher human-corpus ECE (ρ = +0.622), while the zero-network control achieved the best offline calibration (ECE 0.0040, 61.10% top-1 agreement) yet the weakest gameplay.",
           ],
           [
             "Playable Rust/WASM browser build",
-            "Compiled the frozen incumbent into a self-contained browser demo so anyone can test its wall-placement and path-blocking tactics directly with zero server dependency.",
+            "Compiled the Rust search and neural value engine into a self-contained browser demo so anyone can test its wall-placement and path-blocking tactics directly with zero backend dependency.",
           ],
         ],
       },
